@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import { Instagram, Menu, MessageCircle, X } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
@@ -47,32 +48,22 @@ export function SiteHeader({ transparentOverHero = false }: SiteHeaderProps) {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="h-20 flex items-center justify-between gap-4">
-          {/* Logotipo / Marca */}
-          <Link href="/" className="group flex items-center gap-3 min-w-0">
-            <div
-              className={`w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 transition-colors duration-300 ${
-                isTransparent
-                  ? "border-[#D5C3A1]/70 bg-[#102238]/50 text-[#D5C3A1]"
-                  : "border-[#B89B6A]/60 bg-[#17344D] text-[#D5C3A1]"
-              }`}
-            >
-              <span className="font-serif text-lg tracking-wider font-semibold">
-                EH
-              </span>
-            </div>
-            <div className="min-w-0">
-              <span className="block font-serif text-lg sm:text-xl leading-tight tracking-wide truncate">
-                {BRAND.name}
-              </span>
-              <span
-                className={`block text-[10px] uppercase tracking-[0.2em] ${
-                  isTransparent ? "text-[#E6DFD1]" : "text-[#D5C3A1]"
-                }`}
-              >
-                {BRAND.creci}
-              </span>
-            </div>
-          </Link>
+          
+        {/* Logotipo / Marca */}
+<Link
+  href="/"
+  aria-label={BRAND.name}
+  className="relative flex items-center shrink-0"
+>
+  <Image
+    src="/images/logo.png"
+    alt="Erick Hossotani Imóveis - CRECI 329556-F"
+    width={1536}
+    height={1024}
+    priority
+    className="h-[68px] sm:h-[72px] w-auto max-w-[180px] object-contain transition-transform duration-300 hover:scale-105"
+  />
+</Link>
 
           {/* Navegação Desktop */}
           <nav
