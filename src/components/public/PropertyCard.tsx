@@ -1,132 +1,44 @@
+"use client";
+
 import Link from "next/link";
-import { BedDouble, Car, Maximize2, MapPin, Sparkles } from "lucide-react";
+import { useEffect, useState } from "react";
+import { BedDouble, Car, Maximize2, MapPin, Sparkles, Heart, ChevronLeft, ChevronRight, Share2, ArrowUpRight } from "lucide-react";
 import { PROPERTY_TYPE_LABELS, PURPOSE_NOUN_LABELS } from "@/lib/constants";
 import { formatAreaSqm, formatCurrencyBRL } from "@/lib/format";
 import type { PropertyWithImages } from "@/types/database";
 
-interface PropertyCardProps {
-  property: PropertyWithImages;
-}
-
-export function PropertyCard({ property }: PropertyCardProps) {
-  const cover =
-    property.images.find((img) => img.is_primary) || property.images[0];
-  const areaValue = property.built_area ?? property.total_area;
-
+export function PropertyCard({ property }: { property: PropertyWithImages }) {
+  const images = [...property.images].sort((a,b) => Number(b.is_primary) - Number(a.is_primary));
+  const [index, setIndex] = useState(0);
+  const [favorite, setFavorite] = useState(false);
+  const key = `eh-favorite-${property.id}`;
+  useEffect(() => { try { setFavorite(localStorage.getItem(key) === "1"); } catch {} }, [key]);
+  const image = images[index] || images[0];
+  const href = `/imovel/${property.slug}`;
+  const move = (delta: number) => setIndex(i => (i + delta + images.length) % images.length);
+  const toggle = () => { const next = !favorite; setFavorite(next); try { localStorage.setItem(key, next ? "1" : "0"); } catch {} };
+  const share = () => { const url = new URL(href, window.location.origin).href; window.open(`https://wa.me/?text=${encodeURIComponent(property.title + "\n" + url)}`, "_blank", "noopener,noreferrer"); };
   return (
-    <article className="group bg-white border border-[#E2DBD0] rounded-2xl overflow-hidden flex flex-col transition-all duration-300 hover:border-[#B89B6A]/70 shadow-sm hover:shadow-lg">
-      <Link
-        href={`/imovel/${property.slug}`}
-        className="relative aspect-[4/3] sm:aspect-[16/10] bg-[#EAE3D5] overflow-hidden block"
-      >
-        {cover?.url ? (
-          <img
-            src={cover.url}
-            alt={cover.alt_text || property.title}
-            loading="lazy"
-            className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-          />
-        ) : (
-          <div className="w-full h-full flex items-center justify-center text-xs uppercase tracking-[0.16em] text-[#64635E]">
-            Fotografia em atualização
-          </div>
-        )}
-
-        <div className="absolute top-3.5 left-3.5 flex items-center gap-2">
-          <span className="px-2.5 py-1 rounded-xl bg-[#102238]/85 backdrop-blur-xs text-white text-[11px] uppercase tracking-[0.14em] font-medium">
-            {PURPOSE_NOUN_LABELS[property.purpose]}
-          </span>
-          {property.featured && (
-            <span className="px-2.5 py-1 rounded-xl bg-[#D5C3A1] text-[#102238] text-[11px] uppercase tracking-[0.14em] font-medium">
-              Destaque
-            </span>
-          )}
+    <article className="property-card group bg-white border border-slate-200 rounded-xl overflow-hidden flex flex-col h-full transition-shadow duration-300">
+      <div className="relative aspect-[4/3] sm:aspect-[16/10] bg-slate-100 overflow-hidden">
+        <Link href={href} className="block h-full w-full">
+          {image?.url ? <img src={image.url} alt={image.alt_text || property.title} loading="lazy" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.025]" /> : <div className="h-full flex items-center justify-center text-sm text-slate-500">Fotos em breve</div>}
+        </Link>
+        <div className="absolute top-3 left-3 flex gap-2 pointer-events-none"><span className="bg-[#14283D] text-white rounded-lg px-3 py-1.5 text-xs font-semibold">{PURPOSE_NOUN_LABELS[property.purpose]}</span>{property.featured && <span className="bg-white text-[#14283D] rounded-lg px-3 py-1.5 text-xs font-semibold">Destaque</span>}</div>
+        <button type="button" aria-label={favorite ? "Remover dos favoritos" : "Favoritar imóvel"} aria-pressed={favorite} onClick={toggle} className="absolute top-3 right-3 w-11 h-11 rounded-full bg-white text-[#14283D] shadow flex items-center justify-center"><Heart className={`w-5 h-5 ${favorite ? "fill-red-500 text-red-500" : ""}`} /></button>
+        {images.length > 1 && <><button type="button" aria-label="Foto anterior" onClick={() => move(-1)} className="absolute left-2 top-1/2 -translate-y-1/2 rounded-full bg-white/95 w-11 h-11 flex items-center justify-center text-[#14283D]"><ChevronLeft /></button><button type="button" aria-label="Próxima foto" onClick={() => move(1)} className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full bg-white/95 w-11 h-11 flex items-center justify-center text-[#14283D]"><ChevronRight /></button><span className="absolute top-16 left-3 bg-black/65 text-white rounded-full px-3 py-1 text-xs" aria-live="polite">{index+1} / {images.length}</span></>}
+        <Link href={href} className="eh-price"><span>{formatCurrencyBRL(property.price)}</span>{property.purpose === "locacao" && <small> / mês</small>}</Link>
+      </div>
+      <div className="p-4 flex flex-col flex-1 gap-2">
+        <Link href={href}><h3 className="text-lg font-bold leading-snug text-[#14283D] hover:underline">{property.title}</h3></Link>
+        <p className="flex items-start gap-1.5 text-sm text-slate-600"><MapPin className="w-4 h-4 shrink-0 mt-0.5" />{property.neighborhood} · {property.city}</p>
+        <div className="grid grid-cols-2 gap-2 border-t border-slate-100 pt-3 text-xs text-slate-700 mt-auto">
+          <span className="flex gap-2 items-center"><Maximize2 className="w-4 h-4 shrink-0" />{formatAreaSqm(property.built_area ?? property.total_area)}</span>
+          <span className="flex gap-2 items-center"><BedDouble className="w-4 h-4 shrink-0" />{property.bedrooms} quartos</span>
+          <span className="flex gap-2 items-center"><Sparkles className="w-4 h-4 shrink-0" />{property.suites} suítes</span>
+          <span className="flex gap-2 items-center"><Car className="w-4 h-4 shrink-0" />{property.parking_spaces} vagas</span>
         </div>
-
-        <span className="absolute bottom-3 right-3 px-2 py-0.5 rounded-xl bg-black/55 text-white/90 text-[10px] font-mono tracking-wider">
-          {property.code}
-        </span>
-      </Link>
-
-      <div className="p-4 sm:p-6 flex flex-col flex-1 justify-between space-y-5">
-        <div className="space-y-2">
-          <p className="text-[11px] uppercase tracking-[0.18em] text-[#4A6B8A] font-medium">
-            {PROPERTY_TYPE_LABELS[property.property_type]}
-          </p>
-
-          <Link href={`/imovel/${property.slug}`} className="block">
-            <h3 className="font-serif text-2xl text-[#17344D] leading-snug group-hover:text-[#4A6B8A] transition-colors line-clamp-2">
-              {property.title}
-            </h3>
-          </Link>
-
-          <p className="flex items-center gap-1.5 text-sm text-[#64635E]">
-            <MapPin className="w-3.5 h-3.5 text-[#B89B6A] shrink-0" />
-            <span className="truncate">
-              {property.neighborhood} · {property.city}
-            </span>
-          </p>
-        </div>
-
-        <div className="space-y-4">
-          {/* Ficha técnica enxuta */}
-          <div className="grid grid-cols-4 gap-2 pt-4 border-t border-[#EFEAE0] text-xs text-[#64635E]">
-            <div className="flex flex-col gap-0.5">
-              <span className="inline-flex items-center gap-1 text-[#23262B] font-medium">
-                <Maximize2 className="w-3.5 h-3.5 text-[#4A6B8A]" />
-                {areaValue ? formatAreaSqm(areaValue) : "—"}
-              </span>
-              <span className="text-[10px] uppercase tracking-wider">Área</span>
-            </div>
-
-            <div className="flex flex-col gap-0.5">
-              <span className="inline-flex items-center gap-1 text-[#23262B] font-medium">
-                <BedDouble className="w-3.5 h-3.5 text-[#4A6B8A]" />
-                {property.bedrooms}
-              </span>
-              <span className="text-[10px] uppercase tracking-wider">
-                Quartos
-              </span>
-            </div>
-
-            <div className="flex flex-col gap-0.5">
-              <span className="inline-flex items-center gap-1 text-[#23262B] font-medium">
-                <Sparkles className="w-3.5 h-3.5 text-[#4A6B8A]" />
-                {property.suites}
-              </span>
-              <span className="text-[10px] uppercase tracking-wider">
-                Suítes
-              </span>
-            </div>
-
-            <div className="flex flex-col gap-0.5">
-              <span className="inline-flex items-center gap-1 text-[#23262B] font-medium">
-                <Car className="w-3.5 h-3.5 text-[#4A6B8A]" />
-                {property.parking_spaces}
-              </span>
-              <span className="text-[10px] uppercase tracking-wider">Vagas</span>
-            </div>
-          </div>
-
-          {/* Preço e CTA */}
-          <div className="pt-3 border-t border-[#EFEAE0] flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <p className="font-serif text-2xl sm:text-3xl font-semibold text-[#17344D]">
-                {formatCurrencyBRL(property.price)}
-              </p>
-              {property.purpose === "locacao" && (
-                <p className="text-[11px] text-[#64635E]">mensais</p>
-              )}
-            </div>
-
-            <Link
-              href={`/imovel/${property.slug}`}
-              className="px-4 py-2.5 rounded-full bg-[#17344D] text-white text-xs uppercase tracking-[0.14em] font-medium hover:bg-[#102238] transition-colors whitespace-nowrap"
-            >
-              Ver detalhes
-            </Link>
-          </div>
-        </div>
+        <div className="flex gap-2 pt-2"><Link href={href} className="flex-1 min-h-12 flex items-center justify-center gap-2 rounded-xl bg-[#14283D] text-white font-semibold text-sm hover:bg-[#254662]">Conhecer imóvel <ArrowUpRight className="w-4 h-4" /></Link><button type="button" onClick={share} aria-label="Compartilhar pelo WhatsApp" className="w-12 rounded-xl border border-slate-200 flex items-center justify-center text-[#14283D] hover:bg-slate-100"><Share2 className="w-5 h-5" /></button></div>
       </div>
     </article>
   );

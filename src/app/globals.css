@@ -14,20 +14,20 @@
   --color-warm-gray: #64635E;
   --color-border-subtle: #E2DBD0;
 
-  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
-  --font-sans: var(--font-jakarta), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: var(--font-manrope), Arial, sans-serif;
+  --font-sans: var(--font-manrope), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #FAF8F4;
+    background-color: #F4F5F7;
     color: #23262B;
   }
 
   body {
     font-family: var(--font-sans);
-    background-color: #FAF8F4;
+    background-color: #F4F5F7;
     color: #23262B;
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
@@ -36,7 +36,8 @@
 
   h1, h2, h3, h4, .font-editorial {
     font-family: var(--font-serif);
-    letter-spacing: -0.01em;
+    letter-spacing: -0.035em;
+    font-weight: 700;
   }
 }
 
@@ -88,3 +89,42 @@
 .catalog-options label { letter-spacing: normal; text-transform: none; }
 .catalog-options .grid > div { min-width: 0; }
 @media (max-width: 639px) { .catalog-tab, .catalog-toggle { padding: 8px 11px; } .catalog-toggle { margin-left: 0; } .catalog-options { padding: 12px; } }
+
+/* Contemporary public interface */
+main a:focus-visible, main button:focus-visible { outline: 3px solid #4A6B8A; outline-offset: 3px; }
+main .property-card { box-shadow: 0 4px 18px rgba(20,40,61,.06); }
+main .property-card:hover { box-shadow: 0 10px 28px rgba(20,40,61,.12); }
+
+/* Hossotani: approved contemporary home, mobile first */
+.eh-hero { color:white; background:linear-gradient(90deg,rgba(8,24,41,.94),rgba(8,24,41,.48)),url('/images/hero-villa.jpg') center/cover; padding:84px 18px 20px; }
+.eh-hero-inner { max-width:1440px; margin:auto; display:grid; gap:18px; }
+.eh-eyebrow {font-size:11px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; margin-bottom:10px;}
+.eh-hero h1 {font-size:clamp(29px,7.7vw,56px); line-height:1.06; font-weight:800; letter-spacing:-.045em; max-width:650px;}
+.eh-hero h1 span {color:#e2ba76;}
+.eh-intro {font-size:14px; line-height:1.5; margin-top:12px; max-width:580px;}
+.eh-hero-actions {display:none; gap:12px; margin-top:22px; flex-wrap:wrap;}
+.eh-gold,.eh-outline {display:flex; align-items:center; justify-content:center; gap:8px; min-height:46px; padding:10px 16px; border-radius:10px; font-weight:750; font-size:14px;}
+.eh-gold {background:#d9b777;color:#101e30;}
+.eh-gold:hover {background:#ebcd94;}
+.eh-outline {border:1px solid #fff;color:white;}
+.eh-search {background:rgba(13,25,39,.87); border:1px solid #ffffff35; border-radius:14px; padding:12px; min-width:0; backdrop-filter:blur(12px);}
+.eh-tabs {display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px;}
+.eh-tabs button {display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;border-radius:8px;background:#ffffff0c;font-weight:650;font-size:14px;}
+.eh-tabs button[aria-pressed=true] {background:#d9b777;color:#101e30;}
+.eh-search-fields {display:none;gap:8px;margin-bottom:8px;}
+.eh-search-fields[data-expanded=true] {display:grid;}
+.eh-search-fields select {width:100%;min-height:44px;border:1px solid #ffffff50;border-radius:9px;background:#1c2938;color:white;padding:8px 12px;font-size:16px;}
+.eh-search-actions {display:flex;gap:8px;}.eh-search-actions .eh-gold {flex:1;}
+.eh-more {display:flex;align-items:center;gap:5px;padding:0 10px;border:1px solid #ffffff50;border-radius:9px;font-size:12px;}
+.eh-listings {background:#fff;padding:22px 16px 36px;scroll-margin-top:70px;}
+.eh-section-head,.eh-property-grid {max-width:1440px;margin:auto;}
+.eh-section-head {display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px;margin-bottom:18px;}
+.eh-kicker {color:#90662c;font-size:12px;font-weight:750;margin-bottom:5px;}
+.eh-section-head h2 {font-size:clamp(24px,5.5vw,42px);line-height:1.12;color:#101e30;font-weight:800;}
+.eh-all {display:flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:#14283d;min-height:32px;}
+.eh-property-grid {display:grid;grid-template-columns:1fr;gap:16px;}
+.eh-price {position:absolute;bottom:0;left:0;right:0;padding:30px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.85));color:white;font-size:clamp(24px,4vw,30px);font-weight:800;letter-spacing:-.04em;line-height:1.2;}
+.eh-price small {font-size:14px;font-weight:600;}
+@media(min-width:640px){.eh-property-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.eh-hero{padding:100px 32px 36px;}.eh-listings{padding:32px;}}
+@media(min-width:1024px){.eh-hero{padding:112px 5% 38px;background-image:linear-gradient(90deg,rgba(8,24,41,.92),rgba(8,24,41,.15)),url('/images/hero-villa.jpg');}.eh-hero-inner{grid-template-columns:1.45fr 1fr;align-items:center;gap:48px;}.eh-hero-actions{display:flex;}.eh-search{padding:18px;}.eh-search-fields{display:grid;}.eh-more{display:none;}.eh-intro{font-size:17px;}.eh-listings{padding:32px 5% 48px;}.eh-property-grid{grid-template-columns:repeat(3,minmax(0,1fr));}.eh-all{font-size:16px;}}
+@media(min-width:1280px){.eh-property-grid{grid-template-columns:repeat(4,minmax(0,1fr));}}

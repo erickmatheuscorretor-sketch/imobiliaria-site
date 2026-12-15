@@ -1,19 +1,11 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
+import { Manrope } from "next/font/google";
 import { BRAND } from "@/lib/constants";
 import "./globals.css";
 
-const cormorant = Cormorant_Garamond({
+const manrope = Manrope({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-cormorant",
-  display: "swap",
-});
-
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-jakarta",
+  variable: "--font-manrope",
   display: "swap",
 });
 
@@ -65,14 +57,14 @@ export default function RootLayout({
   return (
     <html
       lang="pt-BR"
-      className={`${cormorant.variable} ${jakarta.variable}`}
+      className={`${manrope.variable}`}
     >
       <head>
         <noscript>
           <style>{`.reveal-safe{opacity:1!important;transform:none!important;}`}</style>
         </noscript>
       </head>
-      <body className="min-h-screen bg-[#FAF8F4] text-[#23262B] antialiased selection:bg-[#1E3A5F] selection:text-white">
+      <body className="min-h-screen bg-[#F4F5F7] text-[#23262B] antialiased selection:bg-[#1E3A5F] selection:text-white">
         {children}
       </body>
     </html>

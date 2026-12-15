@@ -14,9 +14,7 @@ interface SiteHeaderProps {
 
 const NAV_LINKS = [
   { href: "/", label: "Início" },
-  { href: "/imoveis?finalidade=venda", label: "Comprar" },
-  { href: "/imoveis?finalidade=locacao", label: "Alugar" },
-  { href: "/#destaques", label: "Imóveis em destaque" },
+  { href: "/imoveis", label: "Imóveis" },
   { href: "/#sobre", label: "Sobre" },
   { href: "/#contato", label: "Contato" },
 ];
@@ -108,9 +106,9 @@ export function SiteHeader({ transparentOverHero = false }: SiteHeaderProps) {
               onClick={() =>
                 trackEvent("whatsapp_click", { location: "header" })
               }
-              className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs uppercase tracking-[0.14em] font-medium transition-all duration-300 ${
+              className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition-all duration-300 ${
                 isTransparent
-                  ? "bg-white text-[#17344D] hover:bg-[#F4F1EA]"
+                  ? "bg-[#D9B777] text-[#102238] hover:bg-[#EAE4D9]"
                   : "bg-[#D5C3A1] text-[#102238] hover:bg-[#EAE4D9]"
               }`}
             >
@@ -189,7 +187,7 @@ export function SiteHeader({ transparentOverHero = false }: SiteHeaderProps) {
                 onClick={() =>
                   trackEvent("whatsapp_click", { location: "mobile_menu" })
                 }
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#17344D] text-white text-xs uppercase tracking-[0.14em] font-medium"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#17344D] text-white text-sm font-bold"
               >
                 <MessageCircle className="w-4 h-4" />
                 <span>Conversar no WhatsApp</span>
@@ -198,7 +196,7 @@ export function SiteHeader({ transparentOverHero = false }: SiteHeaderProps) {
                 href={BRAND.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-[#E2DBD0] text-[#17344D] text-xs uppercase tracking-[0.14em] font-medium"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-[#E2DBD0] text-[#17344D] text-sm font-bold"
               >
                 <Instagram className="w-4 h-4" />
                 <span>{BRAND.instagramHandle}</span>
