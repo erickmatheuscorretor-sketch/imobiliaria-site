@@ -19,8 +19,8 @@ import {
 } from "lucide-react";
 import { ConsentAndTracking } from "@/components/public/ConsentAndTracking";
 import { FloatingWhatsAppButton } from "@/components/public/FloatingWhatsAppButton";
+import { HeroSearchBar } from "@/components/public/HeroSearchBar";
 import { LeadContactForm } from "@/components/public/LeadContactForm";
-import { ParallaxHeroImage } from "@/components/public/ParallaxHeroImage";
 import { PropertyCard } from "@/components/public/PropertyCard";
 import { Reveal } from "@/components/public/Reveal";
 import { SiteFooter } from "@/components/public/SiteFooter";
@@ -28,7 +28,7 @@ import { SiteHeader } from "@/components/public/SiteHeader";
 import { WhatsAppActionLink } from "@/components/public/WhatsAppActionLink";
 import { BRAND, CATEGORIES_LIST } from "@/lib/constants";
 import {
-  getFeaturedPublicProperties,
+  getFeaturedPublicProperties, getPublicNeighborhoods,
 } from "@/lib/properties-service";
 import { buildGeneralWhatsAppUrl } from "@/lib/whatsapp";
 
@@ -44,7 +44,7 @@ const CATEGORY_ICONS = {
 };
 
 export default async function HomePage() {
-  const featuredProperties = await getFeaturedPublicProperties(6);
+  const [featuredProperties, neighborhoods] = await Promise.all([getFeaturedPublicProperties(8), getPublicNeighborhoods()]);
 
   const generalWaUrl = buildGeneralWhatsAppUrl();
 
@@ -64,7 +64,7 @@ export default async function HomePage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8F8F6]">
+    <div className="min-h-screen flex flex-col bg-[#F4F5F7]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -73,133 +73,51 @@ export default async function HomePage() {
       <SiteHeader transparentOverHero />
 
       <main className="flex-1">
-        {/* 1. HERO CINEMATOGRÁFICO */}
-        <section className="home-hero relative min-h-[340px] sm:min-h-[520px] flex flex-col justify-center sm:justify-end pt-20 pb-7 sm:pt-28 sm:pb-14 overflow-hidden bg-[#102238]">
-          <div className="absolute inset-0">
-            <ParallaxHeroImage
-              src="/images/hero-villa.jpg"
-              alt="Arquitetura contemporânea de alto padrão ao entardecer"
-              className="w-full h-full"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#102238]/90 via-[#102238]/45 to-[#102238]/55" />
-          </div>
-
-          <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 space-y-5 sm:space-y-10">
-            <Reveal immediate className="max-w-3xl space-y-3 sm:space-y-5">
-              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-2xl border border-[#D5C3A1]/40 bg-[#102238]/60 backdrop-blur-xs text-[#D5C3A1] text-[11px] uppercase tracking-[0.22em]">
-                <span>{BRAND.city}</span>
-                <span>·</span>
-                <span>{BRAND.creci}</span>
+        <section className="eh-hero">
+          <div className="eh-hero-inner">
+            <div className="eh-hero-copy">
+              <p className="eh-eyebrow">Presidente Prudente e região</p>
+              <h1>Encontre o imóvel ideal para a sua <span>próxima conquista.</span></h1>
+              <p className="eh-intro">Casas, apartamentos e imóveis de alto padrão com atendimento personalizado e segurança do início ao fim.</p>
+              <div className="eh-hero-actions">
+                <Link href="#destaques" className="eh-gold"><Search size={19}/> Buscar imóveis</Link>
+                <WhatsAppActionLink href={generalWaUrl} location="hero" className="eh-outline"><MessageCircle size={19}/> Agendar uma visita</WhatsAppActionLink>
               </div>
-
-              <h1 className="font-serif text-[clamp(2rem,8vw,3.5rem)] sm:text-6xl lg:text-[5rem] text-white leading-[1.06] font-medium">
-                Imóveis que traduzem o seu próximo capítulo.
-              </h1>
-
-              <p className="text-sm sm:text-lg text-[#F4F1EA]/90 max-w-2xl leading-relaxed font-light">
-                Imóveis selecionados. Negociações personalizadas. Uma nova
-                maneira de encontrar seu lugar.
-              </p>
-            </Reveal>
-
-            <Reveal immediate delay={0.15}>
-              <div className="flex flex-wrap gap-2 sm:gap-3">
-                <Link href="/imoveis?finalidade=venda" className="rounded-full bg-white text-[#102238] px-5 py-3 text-sm font-semibold hover:bg-[#D5C3A1] transition-colors">Comprar</Link>
-                <Link href="/imoveis?finalidade=locacao" className="rounded-full border border-white/60 text-white px-5 py-3 text-sm font-semibold hover:bg-white/15 transition-colors">Alugar</Link>
-                <Link href="#destaques" className="inline-flex items-center gap-2 text-white text-sm px-2 py-3">Explorar <ArrowRight className="w-4 h-4" /></Link>
-              </div>
-            </Reveal>
+            </div>
+            <HeroSearchBar neighborhoods={neighborhoods}/>
           </div>
         </section>
-
-        {/* 4. IMÓVEIS EM DESTAQUE */}
-        <section
-          id="destaques"
-          className="py-7 sm:py-14 bg-[#F8F8F6] border-b border-[#E5E7EB]"
-        >
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-10">
-            <Reveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-              <div>
-                <p className="text-xs uppercase tracking-[0.22em] text-[#B89B6A] font-medium">
-                  Curadoria em Presidente Prudente
-                </p>
-                <h2 className="font-serif text-3xl sm:text-5xl text-[#17344D] mt-2">
-                  Imóveis disponíveis
-                </h2>
-              </div>
-
-              <Link
-                href="/imoveis"
-                className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-[#17344D] hover:text-[#4A6B8A] font-medium"
-              >
-                <span>Ver todos os imóveis</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-            </Reveal>
-
-            {featuredProperties.length === 0 ? (
-              <Reveal>
-                <div className="bg-white border border-[#E2DBD0] rounded-2xl p-10 sm:p-14 text-center max-w-3xl mx-auto space-y-5">
-                  <p className="text-xs uppercase tracking-[0.2em] text-[#B89B6A] font-medium">
-                    Portfólio em Atualização
-                  </p>
-                  <h3 className="font-serif text-3xl text-[#17344D]">
-                    Novas propriedades exclusivas em preparação
-                  </h3>
-                  <p className="text-sm sm:text-base text-[#64635E] leading-relaxed">
-                    Os anúncios públicos são publicados diretamente após
-                    verificação e autorização de cada proprietário. Caso busque
-                    um perfil específico em Presidente Prudente ou região,
-                    converse diretamente pelo WhatsApp.
-                  </p>
-                  <div className="pt-2">
-                    <WhatsAppActionLink
-                      href={generalWaUrl}
-                      location="empty_featured"
-                      className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-[#17344D] text-white text-xs uppercase tracking-[0.16em] font-medium hover:bg-[#102238] transition-colors"
-                    >
-                      <MessageCircle className="w-4 h-4" />
-                      <span>Solicitar atendimento personalizado</span>
-                    </WhatsAppActionLink>
-                  </div>
-                </div>
-              </Reveal>
-            ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-                {featuredProperties.map((property, index) => (
-                  <Reveal key={property.id} delay={(index % 3) * 0.08}>
-                    <PropertyCard property={property} />
-                  </Reveal>
-                ))}
-              </div>
-            )}
+        <section id="destaques" className="eh-listings">
+          <div className="eh-section-head">
+            <div><p className="eh-kicker">Imóveis em destaque</p><h2>Oportunidades selecionadas<br className="hidden sm:block"/> para você</h2></div>
+            <Link href="/imoveis" className="eh-all">Ver todos os imóveis <ArrowRight size={20}/></Link>
           </div>
+          {featuredProperties.length ? <div className="eh-property-grid">{featuredProperties.map(property => <PropertyCard key={property.id} property={property}/>)}</div> : <div className="py-8 text-slate-600">Novos imóveis em breve. <Link href="/imoveis" className="underline">Consultar catálogo</Link></div>}
         </section>
-
         {/* 2. FAIXA DE DIFERENCIAIS */}
         <section className="bg-[#102238] border-b border-[#B89B6A]/30">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
               {[
                 {
                   icon: Compass,
-                  title: "Curadoria Criteriosa",
-                  text: "Seleção de propriedades de médio e alto padrão alinhadas ao seu perfil.",
+                  title: "Imóveis para seu perfil",
+                  text: "Ajudo você a encontrar opções que façam sentido para sua rotina e seu orçamento.",
                 },
                 {
                   icon: ShieldCheck,
-                  title: "Discrição Absoluta",
-                  text: "Condução reservada e direta com o corretor responsável em todas as etapas.",
+                  title: "Fale direto comigo",
+                  text: "Você conversa com o corretor responsável, sem intermediários.",
                 },
                 {
                   icon: MapPin,
-                  title: "Domínio Local",
-                  text: "Atuação especializada nos bairros e condomínios de Presidente Prudente e região.",
+                  title: "Conheça a região",
+                  text: "Conheça bairros e condomínios de Presidente Prudente e região.",
                 },
                 {
                   icon: FileCheck2,
-                  title: "Segurança na Negociação",
-                  text: "Acompanhamento cuidadoso da visita inicial à conferência documental.",
+                  title: "Apoio na negociação",
+                  text: "Acompanho você da primeira visita à conferência dos documentos.",
                 },
               ].map((item, idx) => {
                 const Icon = item.icon;
@@ -210,7 +128,7 @@ export default async function HomePage() {
                         <Icon className="w-5 h-5 stroke-[1.5]" />
                       </div>
                       <div>
-                        <h2 className="font-serif text-xl text-[#D5C3A1]">
+                        <h2 className="font-serif text-lg text-white">
                           {item.title}
                         </h2>
                         <p className="text-sm text-white/80 mt-1 leading-relaxed">
@@ -226,29 +144,26 @@ export default async function HomePage() {
         </section>
 
         {/* 3. SEÇÃO EDITORIAL (2 COLUNAS) */}
-        <section className="py-12 sm:py-28 bg-[#F8F8F6]">
+        <section className="py-12 sm:py-28 bg-[#F4F5F7]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-12 lg:gap-16 items-center">
               <Reveal className="lg:col-span-5 space-y-6">
-                <p className="text-xs uppercase tracking-[0.22em] text-[#B89B6A] font-medium">
-                  Experiência Boutique
+                <p className="text-sm text-[#4A6B8A] font-semibold">
+                  Como posso ajudar
                 </p>
                 <h2 className="font-serif text-3xl sm:text-5xl text-[#17344D] leading-[1.12]">
-                  Mais do que um endereço. Um espaço que traduz sua história.
+                  Comprar um imóvel pode ser mais simples.
                 </h2>
                 <p className="text-base text-[#64635E] leading-relaxed">
-                  Encontrar um imóvel singular exige escuta atenta, leitura
-                  arquitetônica e conhecimento genuíno da cidade. Em cada
-                  atendimento, priorizamos qualidade construtiva, localização
-                  estratégica e transparência absoluta.
+                  Quero entender o que você procura, apresentar boas opções e ajudar você a tomar uma decisão com tranquilidade.
                 </p>
 
                 <ul className="space-y-3 pt-2">
                   {[
-                    "Imóveis residenciais, condomínios fechados e investimentos acima de R$ 1 milhão",
+                    "Casas, apartamentos, condomínios e oportunidades de investimento",
                     "Atendimento sob medida para compra, venda e intermediação",
-                    "Apresentação técnica clara, sem pressa e sem ruídos",
-                    "Preservação rigorosa da privacidade de proprietários e compradores",
+                    "Visitas e informações claras, no seu ritmo",
+                    "Respeito à privacidade de compradores e proprietários",
                   ].map((point) => (
                     <li
                       key={point}
@@ -287,10 +202,10 @@ export default async function HomePage() {
         </section>
 
         {/* 5. CATEGORIAS */}
-        <section className="py-12 sm:py-24 bg-[#F8F8F6]">
+        <section className="py-12 sm:py-24 bg-[#F4F5F7]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
             <Reveal className="max-w-2xl">
-              <p className="text-xs uppercase tracking-[0.22em] text-[#B89B6A] font-medium">
+              <p className="text-sm text-[#4A6B8A] font-semibold">
                 Segmentos
               </p>
               <h2 className="font-serif text-3xl sm:text-5xl text-[#17344D] mt-2">
@@ -313,7 +228,7 @@ export default async function HomePage() {
                       className="group block h-full bg-white border border-[#E2DBD0] hover:border-[#B89B6A] rounded-2xl p-7 transition-all duration-300 hover:shadow-[0_14px_34px_rgba(30,58,95,0.06)]"
                     >
                       <div className="flex items-center justify-between mb-5">
-                        <div className="w-11 h-11 rounded-2xl bg-[#F8F8F6] border border-[#E2DBD0] flex items-center justify-center text-[#17344D] group-hover:bg-[#17344D] group-hover:text-white transition-colors">
+                        <div className="w-11 h-11 rounded-2xl bg-[#F4F5F7] border border-[#E2DBD0] flex items-center justify-center text-[#17344D] group-hover:bg-[#17344D] group-hover:text-white transition-colors">
                           <Icon className="w-5 h-5 stroke-[1.5]" />
                         </div>
                         <ArrowRight className="w-4 h-4 text-[#B89B6A] transition-transform duration-300 group-hover:translate-x-1" />
@@ -336,7 +251,7 @@ export default async function HomePage() {
         <section className="py-20 bg-white border-y border-[#E2DBD0]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
             <Reveal className="text-center max-w-2xl mx-auto space-y-3">
-              <p className="text-xs uppercase tracking-[0.22em] text-[#B89B6A] font-medium">
+              <p className="text-sm text-[#4A6B8A] font-semibold">
                 Como Trabalhamos
               </p>
               <h2 className="font-serif text-3xl sm:text-5xl text-[#17344D]">
@@ -349,26 +264,26 @@ export default async function HomePage() {
                 {
                   step: "01",
                   icon: Search,
-                  title: "Escuta e Curadoria",
-                  desc: "Mapeamento criterioso do que você procura em padrão construtivo, bairro e faixa de investimento.",
+                  title: "Me conte o que procura",
+                  desc: "Conversamos sobre localização, orçamento e o que é importante para você.",
                 },
                 {
                   step: "02",
                   icon: KeyRound,
-                  title: "Visitas Qualificadas",
-                  desc: "Apresentação presencial e objetiva dos imóveis aderentes, com leitura técnica de cada oportunidade.",
+                  title: "Vamos conhecer os imóveis",
+                  desc: "Organizo visitas às opções que combinam com seu perfil.",
                 },
                 {
                   step: "03",
                   icon: Award,
-                  title: "Negociação Segura",
-                  desc: "Intermediação equilibrada, discrição e acompanhamento completo na documentação até a conclusão.",
+                  title: "Vamos fechar negócio",
+                  desc: "Ajudo na negociação e acompanho a documentação até a conclusão.",
                 },
               ].map((item, idx) => {
                 const Icon = item.icon;
                 return (
                   <Reveal key={item.step} delay={idx * 0.1}>
-                    <div className="bg-[#F8F8F6] border border-[#E2DBD0] rounded-2xl p-8 h-full space-y-4">
+                    <div className="bg-[#F4F5F7] border border-[#E2DBD0] rounded-2xl p-8 h-full space-y-4">
                       <div className="flex items-center justify-between">
                         <span className="font-serif text-3xl text-[#B89B6A]">
                           {item.step}
@@ -415,8 +330,8 @@ export default async function HomePage() {
               </Reveal>
 
               <Reveal delay={0.12} className="lg:col-span-7 space-y-6">
-                <p className="text-xs uppercase tracking-[0.22em] text-[#B89B6A] font-medium">
-                  Assessoria Imobiliária Pessoal
+                <p className="text-sm text-white/80 font-semibold">
+                  Conheça seu corretor
                 </p>
                 <h2 className="font-serif text-3xl sm:text-5xl text-white leading-tight">
                   {BRAND.brokerName}
@@ -490,7 +405,7 @@ export default async function HomePage() {
                   <WhatsAppActionLink
                     href={generalWaUrl}
                     location="final_cta"
-                    className="inline-flex items-center gap-3 px-7 py-4 rounded-2xl bg-[#F8F8F6] text-[#17344D] text-xs uppercase tracking-[0.16em] font-semibold hover:bg-[#EAE3D5] transition-colors"
+                    className="inline-flex items-center gap-3 px-7 py-4 rounded-2xl bg-[#F4F5F7] text-[#17344D] text-xs uppercase tracking-[0.16em] font-semibold hover:bg-[#EAE3D5] transition-colors"
                   >
                     <MessageCircle className="w-4 h-4 text-[#25D366]" />
                     <span>Conversar pelo WhatsApp · {BRAND.whatsappDisplay}</span>
