@@ -61,7 +61,7 @@ export function SiteHeader({ transparentOverHero = false }: SiteHeaderProps) {
     width={1536}
     height={1024}
     priority
-    className="h-[68px] sm:h-[72px] w-auto max-w-[180px] object-contain transition-transform duration-300 hover:scale-105"
+    className="h-[88px] sm:h-[100px] w-auto max-w-[190px] object-contain transition-transform duration-300 hover:scale-105"
   />
 </Link>
 
