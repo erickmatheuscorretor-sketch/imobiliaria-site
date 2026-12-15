@@ -14,7 +14,7 @@ export function PropertyCard({ property }: PropertyCardProps) {
   const areaValue = property.built_area ?? property.total_area;
 
   return (
-    <article className="group bg-white border border-[#E2DBD0] rounded-sm overflow-hidden flex flex-col transition-all duration-500 hover:border-[#B89B6A]/70 hover:shadow-[0_18px_40px_rgba(30,58,95,0.08)]">
+    <article className="group bg-white border border-[#E2DBD0] rounded-xl overflow-hidden flex flex-col transition-all duration-500 hover:border-[#B89B6A]/70 shadow-md hover:-translate-y-1 hover:shadow-xl">
       <Link
         href={`/imovel/${property.slug}`}
         className="relative aspect-[16/10] bg-[#EAE3D5] overflow-hidden block"
@@ -33,17 +33,17 @@ export function PropertyCard({ property }: PropertyCardProps) {
         )}
 
         <div className="absolute top-3.5 left-3.5 flex items-center gap-2">
-          <span className="px-2.5 py-1 rounded-sm bg-[#152842]/85 backdrop-blur-xs text-white text-[11px] uppercase tracking-[0.14em] font-medium">
+          <span className="px-2.5 py-1 rounded-xl bg-[#102238]/85 backdrop-blur-xs text-white text-[11px] uppercase tracking-[0.14em] font-medium">
             {PURPOSE_NOUN_LABELS[property.purpose]}
           </span>
           {property.featured && (
-            <span className="px-2.5 py-1 rounded-sm bg-[#B89B6A] text-white text-[11px] uppercase tracking-[0.14em] font-medium">
+            <span className="px-2.5 py-1 rounded-xl bg-[#D5C3A1] text-[#102238] text-[11px] uppercase tracking-[0.14em] font-medium">
               Destaque
             </span>
           )}
         </div>
 
-        <span className="absolute bottom-3 right-3 px-2 py-0.5 rounded-sm bg-black/55 text-white/90 text-[10px] font-mono tracking-wider">
+        <span className="absolute bottom-3 right-3 px-2 py-0.5 rounded-xl bg-black/55 text-white/90 text-[10px] font-mono tracking-wider">
           {property.code}
         </span>
       </Link>
@@ -55,7 +55,7 @@ export function PropertyCard({ property }: PropertyCardProps) {
           </p>
 
           <Link href={`/imovel/${property.slug}`} className="block">
-            <h3 className="font-serif text-2xl text-[#1E3A5F] leading-snug group-hover:text-[#4A6B8A] transition-colors line-clamp-2">
+            <h3 className="font-serif text-2xl text-[#17344D] leading-snug group-hover:text-[#4A6B8A] transition-colors line-clamp-2">
               {property.title}
             </h3>
           </Link>
@@ -111,7 +111,7 @@ export function PropertyCard({ property }: PropertyCardProps) {
           {/* Preço e CTA */}
           <div className="pt-3 border-t border-[#EFEAE0] flex items-center justify-between gap-3">
             <div>
-              <p className="font-serif text-2xl font-semibold text-[#1E3A5F]">
+              <p className="font-serif text-3xl font-semibold text-[#17344D]">
                 {formatCurrencyBRL(property.price)}
               </p>
               {property.purpose === "locacao" && (
@@ -121,7 +121,7 @@ export function PropertyCard({ property }: PropertyCardProps) {
 
             <Link
               href={`/imovel/${property.slug}`}
-              className="px-4 py-2.5 rounded-sm bg-[#1E3A5F] text-white text-xs uppercase tracking-[0.14em] font-medium hover:bg-[#152842] transition-colors whitespace-nowrap"
+              className="px-4 py-2.5 rounded-xl bg-[#17344D] text-white text-xs uppercase tracking-[0.14em] font-medium hover:bg-[#102238] transition-colors whitespace-nowrap"
             >
               Ver detalhes
             </Link>

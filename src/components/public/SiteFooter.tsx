@@ -7,7 +7,7 @@ export function SiteFooter() {
   const waHref = buildGeneralWhatsAppUrl();
 
   return (
-    <footer className="bg-[#152842] text-white border-t border-[#1E3A5F]">
+    <footer className="bg-[#102238] text-white border-t border-[#17344D]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
           {/* Marca */}

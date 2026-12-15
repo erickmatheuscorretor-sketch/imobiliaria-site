@@ -106,7 +106,7 @@ export function PropertyGallery({
 
   if (total === 0) {
     return (
-      <div className="aspect-[16/9] max-h-[580px] w-full rounded-sm bg-[#EAE3D5] border border-[#E2DBD0] flex items-center justify-center text-sm text-[#64635E]">
+      <div className="aspect-[16/9] max-h-[580px] w-full rounded-xl bg-[#EAE3D5] border border-[#E2DBD0] flex items-center justify-center text-sm text-[#64635E]">
         Fotografias deste imóvel em atualização.
       </div>
     );
@@ -122,7 +122,7 @@ export function PropertyGallery({
         onMouseLeave={() => setIsHovered(false)}
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
-        className="relative aspect-[16/10] sm:aspect-[16/9] max-h-[640px] w-full rounded-sm overflow-hidden bg-[#152842] border border-[#E2DBD0] group select-none"
+        className="relative aspect-[16/10] sm:aspect-[16/9] max-h-[640px] w-full rounded-xl overflow-hidden bg-[#102238] border border-[#E2DBD0] group select-none"
       >
         {images.map((img, idx) => {
           const active = idx === currentIndex;
@@ -157,7 +157,7 @@ export function PropertyGallery({
               type="button"
               onClick={() => goPrev(true)}
               aria-label="Fotografia anterior"
-              className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/85 hover:bg-white text-[#1E3A5F] flex items-center justify-center shadow-md transition-all opacity-90 sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100"
+              className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/85 hover:bg-white text-[#17344D] flex items-center justify-center shadow-md transition-all opacity-90 sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100"
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
@@ -165,7 +165,7 @@ export function PropertyGallery({
               type="button"
               onClick={() => goNext(true)}
               aria-label="Próxima fotografia"
-              className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/85 hover:bg-white text-[#1E3A5F] flex items-center justify-center shadow-md transition-all opacity-90 sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100"
+              className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/85 hover:bg-white text-[#17344D] flex items-center justify-center shadow-md transition-all opacity-90 sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100"
             >
               <ChevronRight className="w-5 h-5" />
             </button>
@@ -175,7 +175,7 @@ export function PropertyGallery({
         {/* Controles inferiores: indicadores + pausa explícita + ampliar */}
         <div className="absolute inset-x-0 bottom-3.5 px-4 sm:px-6 z-30 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <span className="px-2.5 py-1 rounded-sm bg-black/55 backdrop-blur-xs text-white text-xs font-mono">
+            <span className="px-2.5 py-1 rounded-xl bg-black/55 backdrop-blur-xs text-white text-xs font-mono">
               {currentIndex + 1} / {total}
             </span>
 
@@ -189,7 +189,7 @@ export function PropertyGallery({
                     : "Pausar apresentação automática"
                 }
                 aria-pressed={userPaused}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-black/55 hover:bg-black/75 backdrop-blur-xs text-white text-xs transition-colors"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-black/55 hover:bg-black/75 backdrop-blur-xs text-white text-xs transition-colors"
               >
                 {isPlaying && !userPaused ? (
                   <>
@@ -228,7 +228,7 @@ export function PropertyGallery({
             type="button"
             onClick={() => setLightboxOpen(true)}
             aria-label="Abrir galeria em tela cheia"
-            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-sm bg-black/55 hover:bg-black/75 backdrop-blur-xs text-white text-xs transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-black/55 hover:bg-black/75 backdrop-blur-xs text-white text-xs transition-colors"
           >
             <Expand className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">Ampliar</span>
@@ -248,9 +248,9 @@ export function PropertyGallery({
               type="button"
               onClick={() => goTo(idx, true)}
               aria-label={`Ver fotografia ${idx + 1}`}
-              className={`relative w-24 sm:w-28 aspect-[16/10] rounded-sm overflow-hidden shrink-0 border-2 transition-all ${
+              className={`relative w-24 sm:w-28 aspect-[16/10] rounded-xl overflow-hidden shrink-0 border-2 transition-all ${
                 idx === currentIndex
-                  ? "border-[#1E3A5F] opacity-100"
+                  ? "border-[#17344D] opacity-100"
                   : "border-transparent opacity-65 hover:opacity-100"
               }`}
             >
@@ -306,7 +306,7 @@ export function PropertyGallery({
             <img
               src={current.url}
               alt={current.alt_text || propertyTitle}
-              className="max-h-full max-w-full object-contain rounded-sm shadow-2xl"
+              className="max-h-full max-w-full object-contain rounded-xl shadow-2xl"
             />
 
             {total > 1 && (
@@ -329,7 +329,7 @@ export function PropertyGallery({
                   type="button"
                   onClick={() => goTo(idx, true)}
                   aria-label={`Selecionar foto ${idx + 1} no lightbox`}
-                  className={`w-16 h-11 rounded-sm overflow-hidden shrink-0 border-2 transition-all ${
+                  className={`w-16 h-11 rounded-xl overflow-hidden shrink-0 border-2 transition-all ${
                     idx === currentIndex
                       ? "border-[#D5C3A1] opacity-100"
                       : "border-transparent opacity-50 hover:opacity-90"

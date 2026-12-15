@@ -69,7 +69,7 @@ export default async function HomePage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF8F4]">
+    <div className="min-h-screen flex flex-col bg-[#F4F1EA]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -79,29 +79,29 @@ export default async function HomePage() {
 
       <main className="flex-1">
         {/* 1. HERO CINEMATOGRÁFICO */}
-        <section className="relative min-h-[92vh] sm:min-h-[88vh] flex flex-col justify-end pt-28 pb-10 sm:pb-14 overflow-hidden bg-[#152842]">
+        <section className="relative min-h-[92vh] sm:min-h-[88vh] flex flex-col justify-end pt-28 pb-10 sm:pb-14 overflow-hidden bg-[#102238]">
           <div className="absolute inset-0">
             <ParallaxHeroImage
               src="/images/hero-villa.jpg"
               alt="Arquitetura contemporânea de alto padrão ao entardecer"
               className="w-full h-full"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#152842]/90 via-[#152842]/45 to-[#152842]/55" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#102238]/90 via-[#102238]/45 to-[#102238]/55" />
           </div>
 
           <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
             <Reveal immediate className="max-w-3xl space-y-5">
-              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-sm border border-[#D5C3A1]/40 bg-[#152842]/60 backdrop-blur-xs text-[#D5C3A1] text-[11px] uppercase tracking-[0.22em]">
+              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-xl border border-[#D5C3A1]/40 bg-[#102238]/60 backdrop-blur-xs text-[#D5C3A1] text-[11px] uppercase tracking-[0.22em]">
                 <span>{BRAND.city}</span>
                 <span>·</span>
                 <span>{BRAND.creci}</span>
               </div>
 
-              <h1 className="font-serif text-4xl sm:text-6xl lg:text-[4.25rem] text-white leading-[1.06] font-normal">
-                Seu próximo capítulo começa aqui.
+              <h1 className="font-serif text-4xl sm:text-6xl lg:text-[5rem] text-white leading-[1.06] font-medium">
+                Imóveis que traduzem o seu próximo capítulo.
               </h1>
 
-              <p className="text-base sm:text-lg text-[#FAF8F4]/90 max-w-2xl leading-relaxed font-light">
+              <p className="text-base sm:text-lg text-[#F4F1EA]/90 max-w-2xl leading-relaxed font-light">
                 Imóveis selecionados. Negociações personalizadas. Uma nova
                 maneira de encontrar seu lugar.
               </p>
@@ -114,7 +114,7 @@ export default async function HomePage() {
         </section>
 
         {/* 2. FAIXA DE DIFERENCIAIS */}
-        <section className="bg-white border-b border-[#E2DBD0]">
+        <section className="bg-[#102238] border-b border-[#B89B6A]/30">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
               {[
@@ -143,14 +143,14 @@ export default async function HomePage() {
                 return (
                   <Reveal key={item.title} delay={idx * 0.08}>
                     <div className="flex items-start gap-4">
-                      <div className="w-11 h-11 rounded-sm border border-[#E2DBD0] bg-[#FAF8F4] flex items-center justify-center shrink-0 text-[#1E3A5F]">
+                      <div className="w-11 h-11 rounded-xl border border-[#B89B6A]/40 bg-white/5 flex items-center justify-center shrink-0 text-[#D5C3A1]">
                         <Icon className="w-5 h-5 stroke-[1.5]" />
                       </div>
                       <div>
-                        <h2 className="font-serif text-xl text-[#1E3A5F]">
+                        <h2 className="font-serif text-xl text-[#D5C3A1]">
                           {item.title}
                         </h2>
-                        <p className="text-sm text-[#64635E] mt-1 leading-relaxed">
+                        <p className="text-sm text-white/80 mt-1 leading-relaxed">
                           {item.text}
                         </p>
                       </div>
@@ -163,14 +163,14 @@ export default async function HomePage() {
         </section>
 
         {/* 3. SEÇÃO EDITORIAL (2 COLUNAS) */}
-        <section className="py-20 sm:py-28 bg-[#FAF8F4]">
+        <section className="py-20 sm:py-28 bg-[#F4F1EA]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
               <Reveal className="lg:col-span-5 space-y-6">
                 <p className="text-xs uppercase tracking-[0.22em] text-[#B89B6A] font-medium">
                   Experiência Boutique
                 </p>
-                <h2 className="font-serif text-3xl sm:text-5xl text-[#1E3A5F] leading-[1.12]">
+                <h2 className="font-serif text-3xl sm:text-5xl text-[#17344D] leading-[1.12]">
                   Mais do que um endereço. Um espaço que traduz sua história.
                 </h2>
                 <p className="text-base text-[#64635E] leading-relaxed">
@@ -191,7 +191,7 @@ export default async function HomePage() {
                       key={point}
                       className="flex items-start gap-3 text-sm text-[#23262B]"
                     >
-                      <span className="w-5 h-5 rounded-full bg-[#1E3A5F]/10 text-[#1E3A5F] flex items-center justify-center shrink-0 mt-0.5">
+                      <span className="w-5 h-5 rounded-full bg-[#17344D]/10 text-[#17344D] flex items-center justify-center shrink-0 mt-0.5">
                         <Check className="w-3 h-3" />
                       </span>
                       <span>{point}</span>
@@ -202,7 +202,7 @@ export default async function HomePage() {
                 <div className="pt-4">
                   <Link
                     href="/imoveis"
-                    className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-sm bg-[#1E3A5F] text-white text-xs uppercase tracking-[0.16em] font-medium hover:bg-[#152842] transition-colors"
+                    className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#17344D] text-white text-xs uppercase tracking-[0.16em] font-medium hover:bg-[#102238] transition-colors"
                   >
                     <span>Explorar portfólio</span>
                     <ArrowRight className="w-4 h-4" />
@@ -211,7 +211,7 @@ export default async function HomePage() {
               </Reveal>
 
               <Reveal delay={0.12} className="lg:col-span-7">
-                <div className="relative aspect-[16/10] rounded-sm overflow-hidden border border-[#E2DBD0] shadow-[0_24px_60px_rgba(30,58,95,0.1)] bg-[#EAE3D5]">
+                <div className="relative aspect-[16/10] rounded-xl overflow-hidden border border-[#E2DBD0] shadow-[0_24px_60px_rgba(30,58,95,0.1)] bg-[#EAE3D5]">
                   <img
                     src="/images/editorial-living.jpg"
                     alt="Ambiente residencial contemporâneo com iluminação natural e materiais nobres"
@@ -226,7 +226,7 @@ export default async function HomePage() {
         {/* 4. IMÓVEIS EM DESTAQUE */}
         <section
           id="destaques"
-          className="py-20 sm:py-24 bg-[#F3EFE6] border-y border-[#E2DBD0]"
+          className="py-20 sm:py-24 bg-[#EAE4D9] border-y border-[#E2DBD0]"
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
             <Reveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
@@ -234,14 +234,14 @@ export default async function HomePage() {
                 <p className="text-xs uppercase tracking-[0.22em] text-[#B89B6A] font-medium">
                   Curadoria em Presidente Prudente
                 </p>
-                <h2 className="font-serif text-3xl sm:text-5xl text-[#1E3A5F] mt-2">
+                <h2 className="font-serif text-3xl sm:text-5xl text-[#17344D] mt-2">
                   Imóveis em Destaque
                 </h2>
               </div>
 
               <Link
                 href="/imoveis"
-                className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-[#1E3A5F] hover:text-[#4A6B8A] font-medium"
+                className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-[#17344D] hover:text-[#4A6B8A] font-medium"
               >
                 <span>Ver todos os imóveis</span>
                 <ArrowRight className="w-4 h-4" />
@@ -250,11 +250,11 @@ export default async function HomePage() {
 
             {featuredProperties.length === 0 ? (
               <Reveal>
-                <div className="bg-white border border-[#E2DBD0] rounded-sm p-10 sm:p-14 text-center max-w-3xl mx-auto space-y-5">
+                <div className="bg-white border border-[#E2DBD0] rounded-xl p-10 sm:p-14 text-center max-w-3xl mx-auto space-y-5">
                   <p className="text-xs uppercase tracking-[0.2em] text-[#B89B6A] font-medium">
                     Portfólio em Atualização
                   </p>
-                  <h3 className="font-serif text-3xl text-[#1E3A5F]">
+                  <h3 className="font-serif text-3xl text-[#17344D]">
                     Novas propriedades exclusivas em preparação
                   </h3>
                   <p className="text-sm sm:text-base text-[#64635E] leading-relaxed">
@@ -267,7 +267,7 @@ export default async function HomePage() {
                     <WhatsAppActionLink
                       href={generalWaUrl}
                       location="empty_featured"
-                      className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-sm bg-[#1E3A5F] text-white text-xs uppercase tracking-[0.16em] font-medium hover:bg-[#152842] transition-colors"
+                      className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#17344D] text-white text-xs uppercase tracking-[0.16em] font-medium hover:bg-[#102238] transition-colors"
                     >
                       <MessageCircle className="w-4 h-4" />
                       <span>Solicitar atendimento personalizado</span>
@@ -288,13 +288,13 @@ export default async function HomePage() {
         </section>
 
         {/* 5. CATEGORIAS */}
-        <section className="py-20 sm:py-24 bg-[#FAF8F4]">
+        <section className="py-20 sm:py-24 bg-[#F4F1EA]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
             <Reveal className="max-w-2xl">
               <p className="text-xs uppercase tracking-[0.22em] text-[#B89B6A] font-medium">
                 Segmentos
               </p>
-              <h2 className="font-serif text-3xl sm:text-5xl text-[#1E3A5F] mt-2">
+              <h2 className="font-serif text-3xl sm:text-5xl text-[#17344D] mt-2">
                 Explore por categoria
               </h2>
             </Reveal>
@@ -311,15 +311,15 @@ export default async function HomePage() {
                   <Reveal key={cat.type} delay={(idx % 3) * 0.07}>
                     <Link
                       href={href}
-                      className="group block h-full bg-white border border-[#E2DBD0] hover:border-[#B89B6A] rounded-sm p-7 transition-all duration-300 hover:shadow-[0_14px_34px_rgba(30,58,95,0.06)]"
+                      className="group block h-full bg-white border border-[#E2DBD0] hover:border-[#B89B6A] rounded-xl p-7 transition-all duration-300 hover:shadow-[0_14px_34px_rgba(30,58,95,0.06)]"
                     >
                       <div className="flex items-center justify-between mb-5">
-                        <div className="w-11 h-11 rounded-sm bg-[#FAF8F4] border border-[#E2DBD0] flex items-center justify-center text-[#1E3A5F] group-hover:bg-[#1E3A5F] group-hover:text-white transition-colors">
+                        <div className="w-11 h-11 rounded-xl bg-[#F4F1EA] border border-[#E2DBD0] flex items-center justify-center text-[#17344D] group-hover:bg-[#17344D] group-hover:text-white transition-colors">
                           <Icon className="w-5 h-5 stroke-[1.5]" />
                         </div>
                         <ArrowRight className="w-4 h-4 text-[#B89B6A] transition-transform duration-300 group-hover:translate-x-1" />
                       </div>
-                      <h3 className="font-serif text-2xl text-[#1E3A5F]">
+                      <h3 className="font-serif text-2xl text-[#17344D]">
                         {cat.label}
                       </h3>
                       <p className="text-sm text-[#64635E] mt-2 leading-relaxed">
@@ -340,7 +340,7 @@ export default async function HomePage() {
               <p className="text-xs uppercase tracking-[0.22em] text-[#B89B6A] font-medium">
                 Como Trabalhamos
               </p>
-              <h2 className="font-serif text-3xl sm:text-5xl text-[#1E3A5F]">
+              <h2 className="font-serif text-3xl sm:text-5xl text-[#17344D]">
                 Atendimento em três etapas claras
               </h2>
             </Reveal>
@@ -369,16 +369,16 @@ export default async function HomePage() {
                 const Icon = item.icon;
                 return (
                   <Reveal key={item.step} delay={idx * 0.1}>
-                    <div className="bg-[#FAF8F4] border border-[#E2DBD0] rounded-sm p-8 h-full space-y-4">
+                    <div className="bg-[#F4F1EA] border border-[#E2DBD0] rounded-xl p-8 h-full space-y-4">
                       <div className="flex items-center justify-between">
                         <span className="font-serif text-3xl text-[#B89B6A]">
                           {item.step}
                         </span>
-                        <div className="w-10 h-10 rounded-full bg-[#1E3A5F] text-white flex items-center justify-center">
+                        <div className="w-10 h-10 rounded-full bg-[#17344D] text-white flex items-center justify-center">
                           <Icon className="w-4 h-4" />
                         </div>
                       </div>
-                      <h3 className="font-serif text-2xl text-[#1E3A5F]">
+                      <h3 className="font-serif text-2xl text-[#17344D]">
                         {item.title}
                       </h3>
                       <p className="text-sm text-[#64635E] leading-relaxed">
@@ -393,24 +393,24 @@ export default async function HomePage() {
         </section>
 
         {/* 7. SOBRE O CORRETOR */}
-        <section id="sobre" className="py-20 sm:py-28 bg-[#FAF8F4]">
+        <section id="sobre" className="py-20 sm:py-28 bg-[#102238]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
               {/* Espaço reservado para fotografia profissional posteriormente */}
               <Reveal className="lg:col-span-5">
-                <div className="aspect-[4/5] max-w-md mx-auto rounded-sm border border-[#D5C3A1] bg-[#F3EFE6] p-8 flex flex-col items-center justify-center text-center relative overflow-hidden">
+                <div className="aspect-[4/5] max-w-md mx-auto rounded-xl border border-[#D5C3A1] bg-[#17344D] p-8 flex flex-col items-center justify-center text-center relative overflow-hidden">
                   <div className="absolute inset-4 border border-[#D5C3A1]/50 pointer-events-none" />
-                  <div className="w-20 h-20 rounded-full border border-[#B89B6A] bg-[#1E3A5F] text-[#D5C3A1] flex items-center justify-center font-serif text-3xl tracking-wider mb-6">
+                  <div className="w-20 h-20 rounded-full border border-[#B89B6A] bg-[#17344D] text-[#D5C3A1] flex items-center justify-center font-serif text-3xl tracking-wider mb-6">
                     EH
                   </div>
-                  <p className="font-serif text-2xl text-[#1E3A5F]">
+                  <p className="font-serif text-2xl text-white">
                     {BRAND.brokerName}
                   </p>
-                  <p className="text-xs uppercase tracking-[0.2em] text-[#4A6B8A] mt-1">
+                  <p className="text-xs uppercase tracking-[0.2em] text-[#D5C3A1] mt-1">
                     {BRAND.creci}
                   </p>
-                  <p className="text-xs text-[#64635E] mt-6 max-w-xs leading-relaxed">
-                    Espaço reservado para fotografia profissional do corretor.
+                  <p className="text-xs text-white/75 mt-6 max-w-xs leading-relaxed">
+                    Atendimento imobiliário personalizado em Presidente Prudente.
                   </p>
                 </div>
               </Reveal>
@@ -419,21 +419,21 @@ export default async function HomePage() {
                 <p className="text-xs uppercase tracking-[0.22em] text-[#B89B6A] font-medium">
                   Assessoria Imobiliária Pessoal
                 </p>
-                <h2 className="font-serif text-3xl sm:text-5xl text-[#1E3A5F] leading-tight">
+                <h2 className="font-serif text-3xl sm:text-5xl text-white leading-tight">
                   {BRAND.brokerName}
                 </h2>
-                <p className="text-sm uppercase tracking-[0.18em] text-[#4A6B8A] font-medium">
+                <p className="text-sm uppercase tracking-[0.18em] text-[#D5C3A1] font-medium">
                   Corretor de Imóveis · {BRAND.creci} · {BRAND.city}
                 </p>
 
-                <div className="space-y-4 text-base text-[#23262B] leading-relaxed">
+                <div className="space-y-4 text-base text-white/90 leading-relaxed">
                   <p>
                     À frente da <strong>{BRAND.name}</strong>, atuo de forma
                     independente na compra, venda e intermediação de imóveis de
                     médio e alto padrão em {BRAND.region}, incluindo propriedades
                     acima de R$ 1 milhão.
                   </p>
-                  <p className="text-[#64635E]">
+                  <p className="text-white/75">
                     Meu compromisso é oferecer um atendimento verdadeiramente
                     personalizado, pautado pela discrição, pelo conhecimento
                     profundo dos bairros e condomínios locais e pelo
@@ -445,7 +445,7 @@ export default async function HomePage() {
                   <WhatsAppActionLink
                     href={generalWaUrl}
                     location="about_section"
-                    className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-sm bg-[#1E3A5F] text-white text-xs uppercase tracking-[0.16em] font-medium hover:bg-[#152842] transition-colors"
+                    className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#17344D] text-white text-xs uppercase tracking-[0.16em] font-medium hover:bg-[#102238] transition-colors"
                   >
                     <MessageCircle className="w-4 h-4" />
                     <span>Falar diretamente com Erick</span>
@@ -455,7 +455,7 @@ export default async function HomePage() {
                     href={BRAND.instagramUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-3.5 rounded-sm border border-[#E2DBD0] bg-white text-[#1E3A5F] text-xs uppercase tracking-[0.16em] font-medium hover:border-[#1E3A5F] transition-colors"
+                    className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl border border-[#E2DBD0] bg-white text-[#102238] text-xs uppercase tracking-[0.16em] font-medium hover:border-[#17344D] transition-colors"
                   >
                     <Instagram className="w-4 h-4" />
                     <span>{BRAND.instagramHandle}</span>
@@ -469,7 +469,7 @@ export default async function HomePage() {
         {/* 8. CTA FINAL + CONTATO */}
         <section
           id="contato"
-          className="py-20 sm:py-24 bg-[#1E3A5F] text-white relative overflow-hidden"
+          className="py-20 sm:py-24 bg-[#17344D] text-white relative overflow-hidden"
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
@@ -491,7 +491,7 @@ export default async function HomePage() {
                   <WhatsAppActionLink
                     href={generalWaUrl}
                     location="final_cta"
-                    className="inline-flex items-center gap-3 px-7 py-4 rounded-sm bg-[#FAF8F4] text-[#1E3A5F] text-xs uppercase tracking-[0.16em] font-semibold hover:bg-[#EAE3D5] transition-colors"
+                    className="inline-flex items-center gap-3 px-7 py-4 rounded-xl bg-[#F4F1EA] text-[#17344D] text-xs uppercase tracking-[0.16em] font-semibold hover:bg-[#EAE3D5] transition-colors"
                   >
                     <MessageCircle className="w-4 h-4 text-[#25D366]" />
                     <span>Conversar pelo WhatsApp · {BRAND.whatsappDisplay}</span>
@@ -504,8 +504,8 @@ export default async function HomePage() {
               </Reveal>
 
               <Reveal delay={0.1} className="lg:col-span-6">
-                <div className="bg-white text-[#23262B] rounded-sm p-6 sm:p-8 border border-[#E2DBD0] shadow-2xl">
-                  <h3 className="font-serif text-2xl text-[#1E3A5F] mb-1">
+                <div className="bg-white text-[#23262B] rounded-xl p-6 sm:p-8 border border-[#E2DBD0] shadow-2xl">
+                  <h3 className="font-serif text-2xl text-[#17344D] mb-1">
                     Envie sua solicitação
                   </h3>
                   <p className="text-xs text-[#64635E] mb-6">

@@ -145,7 +145,7 @@ export default async function PropertyDetailPage({
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF8F4]">
+    <div className="min-h-screen flex flex-col bg-[#F4F1EA]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -166,7 +166,7 @@ export default async function PropertyDetailPage({
           <div className="flex flex-wrap items-center justify-between gap-3">
             <Link
               href="/imoveis"
-              className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-[#4A6B8A] hover:text-[#1E3A5F]"
+              className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-[#4A6B8A] hover:text-[#17344D]"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Voltar ao catálogo</span>
@@ -187,24 +187,24 @@ export default async function PropertyDetailPage({
             {/* Coluna Principal */}
             <div className="lg:col-span-8 space-y-10">
               {/* Cabeçalho do Imóvel */}
-              <div className="space-y-4 pb-8 border-b border-[#E2DBD0]">
+              <div className="space-y-4 p-6 sm:p-8 rounded-2xl bg-[#102238] text-white shadow-lg">
                 <div className="flex flex-wrap items-center gap-2.5">
-                  <span className="px-3 py-1 rounded-sm bg-[#1E3A5F] text-white text-[11px] uppercase tracking-[0.16em] font-medium">
+                  <span className="px-3 py-1 rounded-xl bg-[#17344D] text-white text-[11px] uppercase tracking-[0.16em] font-medium">
                     {PURPOSE_NOUN_LABELS[property.purpose]}
                   </span>
-                  <span className="px-3 py-1 rounded-sm bg-[#F3EFE6] border border-[#E2DBD0] text-[#1E3A5F] text-[11px] uppercase tracking-[0.16em] font-medium">
+                  <span className="px-3 py-1 rounded-xl bg-[#EAE4D9] border border-[#E2DBD0] text-[#17344D] text-[11px] uppercase tracking-[0.16em] font-medium">
                     {PROPERTY_TYPE_LABELS[property.property_type]}
                   </span>
-                  <span className="px-3 py-1 rounded-sm bg-white border border-[#E2DBD0] text-[#64635E] text-[11px] font-mono">
+                  <span className="px-3 py-1 rounded-xl bg-white border border-[#E2DBD0] text-white/80 text-[11px] font-mono">
                     {property.code}
                   </span>
                 </div>
 
-                <h1 className="font-serif text-3xl sm:text-5xl text-[#1E3A5F] leading-tight">
+                <h1 className="font-serif text-3xl sm:text-5xl text-white leading-tight">
                   {property.title}
                 </h1>
 
-                <p className="flex items-center gap-2 text-base text-[#64635E]">
+                <p className="flex items-center gap-2 text-base text-white/80">
                   <MapPin className="w-4 h-4 text-[#B89B6A] shrink-0" />
                   <span>
                     {property.neighborhood}, {property.city} – {property.state}
@@ -214,7 +214,7 @@ export default async function PropertyDetailPage({
 
               {/* Especificações Principais */}
               <section aria-label="Especificações do imóvel">
-                <h2 className="font-serif text-2xl text-[#1E3A5F] mb-5">
+                <h2 className="font-serif text-2xl text-[#17344D] mb-5">
                   Ficha Técnica
                 </h2>
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
@@ -263,13 +263,13 @@ export default async function PropertyDetailPage({
                     return (
                       <div
                         key={spec.label}
-                        className="bg-white border border-[#E2DBD0] rounded-sm p-4 space-y-1.5"
+                        className="bg-white border border-[#E2DBD0] rounded-xl p-4 space-y-1.5"
                       >
                         <div className="flex items-center gap-2 text-xs uppercase tracking-[0.12em] text-[#64635E]">
                           <Icon className="w-3.5 h-3.5 text-[#4A6B8A]" />
                           <span>{spec.label}</span>
                         </div>
-                        <p className="font-serif text-2xl text-[#1E3A5F]">
+                        <p className="font-serif text-2xl text-[#17344D]">
                           {spec.value}
                         </p>
                       </div>
@@ -281,10 +281,10 @@ export default async function PropertyDetailPage({
               {/* Descrição Completa */}
               {property.description && (
                 <section className="space-y-4">
-                  <h2 className="font-serif text-2xl sm:text-3xl text-[#1E3A5F]">
+                  <h2 className="font-serif text-2xl sm:text-3xl text-[#17344D]">
                     Sobre o Imóvel
                   </h2>
-                  <div className="bg-white border border-[#E2DBD0] rounded-sm p-6 sm:p-8 text-base text-[#23262B] leading-relaxed whitespace-pre-line">
+                  <div className="bg-white border border-[#E2DBD0] rounded-xl p-6 sm:p-8 text-base text-[#23262B] leading-relaxed whitespace-pre-line">
                     {property.description}
                   </div>
                 </section>
@@ -293,14 +293,14 @@ export default async function PropertyDetailPage({
               {/* Diferenciais e Características Adicionais */}
               {allFeatures.length > 0 && (
                 <section className="space-y-4">
-                  <h2 className="font-serif text-2xl sm:text-3xl text-[#1E3A5F]">
+                  <h2 className="font-serif text-2xl sm:text-3xl text-[#17344D]">
                     Diferenciais e Comodidades
                   </h2>
                   <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
                     {allFeatures.map((feat) => (
                       <div
                         key={feat}
-                        className="flex items-center gap-2.5 bg-white border border-[#E2DBD0] rounded-sm px-4 py-3 text-sm text-[#23262B]"
+                        className="flex items-center gap-2.5 bg-white border border-[#E2DBD0] rounded-xl px-4 py-3 text-sm text-[#23262B]"
                       >
                         <Check className="w-4 h-4 text-[#B89B6A] shrink-0" />
                         <span>{feat}</span>
@@ -312,7 +312,7 @@ export default async function PropertyDetailPage({
 
               {/* Mapa Individual */}
               <section className="space-y-4">
-                <h2 className="font-serif text-2xl sm:text-3xl text-[#1E3A5F]">
+                <h2 className="font-serif text-2xl sm:text-3xl text-[#17344D]">
                   Localização
                 </h2>
                 <PropertyMapWrapper
@@ -328,12 +328,12 @@ export default async function PropertyDetailPage({
 
             {/* Coluna Lateral: Preço, WhatsApp e Formulário */}
             <aside className="lg:col-span-4 space-y-6 lg:sticky lg:top-28">
-              <div className="bg-white border border-[#E2DBD0] rounded-sm p-6 sm:p-7 space-y-5 shadow-xs">
+              <div className="bg-white border border-[#E2DBD0] rounded-xl p-6 sm:p-7 space-y-5 shadow-lg">
                 <div>
                   <p className="text-[11px] uppercase tracking-[0.18em] text-[#B89B6A] font-medium">
                     Investimento ({PURPOSE_NOUN_LABELS[property.purpose]})
                   </p>
-                  <p className="font-serif text-4xl text-[#1E3A5F] mt-1 font-semibold">
+                  <p className="font-serif text-5xl text-[#17344D] mt-1 font-semibold">
                     {formatCurrencyBRL(property.price)}
                   </p>
                   {property.purpose === "locacao" && (
@@ -366,7 +366,7 @@ export default async function PropertyDetailPage({
                   href={whatsappHref}
                   location="property_detail_primary"
                   propertyCode={property.code}
-                  className="w-full inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-sm bg-[#1E3A5F] hover:bg-[#152842] text-white text-xs uppercase tracking-[0.16em] font-medium transition-colors"
+                  className="w-full inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl bg-[#17344D] hover:bg-[#102238] text-white text-xs uppercase tracking-[0.16em] font-medium transition-colors"
                 >
                   <MessageCircle className="w-4 h-4 text-[#25D366]" />
                   <span>Tenho interesse neste imóvel</span>
@@ -382,9 +382,9 @@ export default async function PropertyDetailPage({
                 </div>
               </div>
 
-              <div className="bg-white border border-[#E2DBD0] rounded-sm p-6 sm:p-7 space-y-4">
+              <div className="bg-white border border-[#E2DBD0] rounded-xl p-6 sm:p-7 space-y-4">
                 <div>
-                  <h2 className="font-serif text-2xl text-[#1E3A5F]">
+                  <h2 className="font-serif text-2xl text-[#17344D]">
                     Agendar visita ou solicitar dossiê
                   </h2>
                   <p className="text-xs text-[#64635E] mt-1">
@@ -409,7 +409,7 @@ export default async function PropertyDetailPage({
                 <p className="text-xs uppercase tracking-[0.22em] text-[#B89B6A] font-medium">
                   Curadoria Relacionada
                 </p>
-                <h2 className="font-serif text-3xl sm:text-4xl text-[#1E3A5F] mt-1">
+                <h2 className="font-serif text-3xl sm:text-4xl text-[#17344D] mt-1">
                   Imóveis Semelhantes
                 </h2>
               </div>
