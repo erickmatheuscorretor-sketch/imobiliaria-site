@@ -38,12 +38,12 @@ export function FloatingWhatsAppButton({
           property_code: property?.code,
         })
       }
-      initial={prefersReduced ? false : { opacity: 0, y: 16, scale: 0.94 }}
+      initial={prefersReduced ? false : { opacity: 1, y: 16, scale: 0.94 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       transition={{ duration: 0.65, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
-      className="fixed bottom-5 right-5 z-40 group flex items-center gap-3 bg-[#1E3A5F] hover:bg-[#152842] text-white pl-4 pr-4 sm:pr-5 py-3 rounded-full border border-[#D5C3A1]/40 shadow-[0_14px_34px_rgba(21,40,66,0.28)] transition-all duration-300"
+      className="fixed bottom-[max(16px,env(safe-area-inset-bottom))] right-4 sm:right-5 z-40 group flex items-center gap-3 bg-[#1E3A5F] hover:bg-[#152842] text-white w-12 h-12 justify-center sm:w-auto sm:h-auto sm:pl-4 sm:pr-5 sm:py-3 rounded-full border border-[#D5C3A1]/40 shadow-[0_14px_34px_rgba(21,40,66,0.28)] transition-all duration-300"
     >
-      <span className="flex items-center justify-center w-6 h-6 rounded-full bg-[#25D366] text-white shrink-0">
+      <span className="flex items-center justify-center w-8 h-8 rounded-full bg-[#25D366] text-white shrink-0">
         <svg
           viewBox="0 0 32 32"
           fill="currentColor"

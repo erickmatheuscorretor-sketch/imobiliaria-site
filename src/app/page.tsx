@@ -79,7 +79,7 @@ export default async function HomePage() {
 
       <main className="flex-1">
         {/* 1. HERO CINEMATOGRÁFICO */}
-        <section className="relative min-h-[92vh] sm:min-h-[88vh] flex flex-col justify-end pt-28 pb-10 sm:pb-14 overflow-hidden bg-[#102238]">
+        <section className="home-hero relative min-h-[min(620px,85svh)] sm:min-h-[88svh] flex flex-col justify-center sm:justify-end pt-24 pb-7 sm:pt-28 sm:pb-14 overflow-hidden bg-[#102238]">
           <div className="absolute inset-0">
             <ParallaxHeroImage
               src="/images/hero-villa.jpg"
@@ -89,19 +89,19 @@ export default async function HomePage() {
             <div className="absolute inset-0 bg-gradient-to-t from-[#102238]/90 via-[#102238]/45 to-[#102238]/55" />
           </div>
 
-          <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
-            <Reveal immediate className="max-w-3xl space-y-5">
-              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-xl border border-[#D5C3A1]/40 bg-[#102238]/60 backdrop-blur-xs text-[#D5C3A1] text-[11px] uppercase tracking-[0.22em]">
+          <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 space-y-5 sm:space-y-10">
+            <Reveal immediate className="max-w-3xl space-y-3 sm:space-y-5">
+              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-2xl border border-[#D5C3A1]/40 bg-[#102238]/60 backdrop-blur-xs text-[#D5C3A1] text-[11px] uppercase tracking-[0.22em]">
                 <span>{BRAND.city}</span>
                 <span>·</span>
                 <span>{BRAND.creci}</span>
               </div>
 
-              <h1 className="font-serif text-4xl sm:text-6xl lg:text-[5rem] text-white leading-[1.06] font-medium">
+              <h1 className="font-serif text-[clamp(2rem,8vw,3.5rem)] sm:text-6xl lg:text-[5rem] text-white leading-[1.06] font-medium">
                 Imóveis que traduzem o seu próximo capítulo.
               </h1>
 
-              <p className="text-base sm:text-lg text-[#F4F1EA]/90 max-w-2xl leading-relaxed font-light">
+              <p className="text-sm sm:text-lg text-[#F4F1EA]/90 max-w-2xl leading-relaxed font-light">
                 Imóveis selecionados. Negociações personalizadas. Uma nova
                 maneira de encontrar seu lugar.
               </p>
@@ -143,7 +143,7 @@ export default async function HomePage() {
                 return (
                   <Reveal key={item.title} delay={idx * 0.08}>
                     <div className="flex items-start gap-4">
-                      <div className="w-11 h-11 rounded-xl border border-[#B89B6A]/40 bg-white/5 flex items-center justify-center shrink-0 text-[#D5C3A1]">
+                      <div className="w-11 h-11 rounded-2xl border border-[#B89B6A]/40 bg-white/5 flex items-center justify-center shrink-0 text-[#D5C3A1]">
                         <Icon className="w-5 h-5 stroke-[1.5]" />
                       </div>
                       <div>
@@ -163,9 +163,9 @@ export default async function HomePage() {
         </section>
 
         {/* 3. SEÇÃO EDITORIAL (2 COLUNAS) */}
-        <section className="py-20 sm:py-28 bg-[#F4F1EA]">
+        <section className="py-12 sm:py-28 bg-[#F4F1EA]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-12 lg:gap-16 items-center">
               <Reveal className="lg:col-span-5 space-y-6">
                 <p className="text-xs uppercase tracking-[0.22em] text-[#B89B6A] font-medium">
                   Experiência Boutique
@@ -202,7 +202,7 @@ export default async function HomePage() {
                 <div className="pt-4">
                   <Link
                     href="/imoveis"
-                    className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#17344D] text-white text-xs uppercase tracking-[0.16em] font-medium hover:bg-[#102238] transition-colors"
+                    className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-[#17344D] text-white text-xs uppercase tracking-[0.16em] font-medium hover:bg-[#102238] transition-colors"
                   >
                     <span>Explorar portfólio</span>
                     <ArrowRight className="w-4 h-4" />
@@ -211,7 +211,7 @@ export default async function HomePage() {
               </Reveal>
 
               <Reveal delay={0.12} className="lg:col-span-7">
-                <div className="relative aspect-[16/10] rounded-xl overflow-hidden border border-[#E2DBD0] shadow-[0_24px_60px_rgba(30,58,95,0.1)] bg-[#EAE3D5]">
+                <div className="relative aspect-[16/10] rounded-2xl overflow-hidden border border-[#E2DBD0] shadow-[0_24px_60px_rgba(30,58,95,0.1)] bg-[#EAE3D5]">
                   <img
                     src="/images/editorial-living.jpg"
                     alt="Ambiente residencial contemporâneo com iluminação natural e materiais nobres"
@@ -226,7 +226,7 @@ export default async function HomePage() {
         {/* 4. IMÓVEIS EM DESTAQUE */}
         <section
           id="destaques"
-          className="py-20 sm:py-24 bg-[#EAE4D9] border-y border-[#E2DBD0]"
+          className="py-12 sm:py-24 bg-[#EAE4D9] border-y border-[#E2DBD0]"
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
             <Reveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
@@ -250,7 +250,7 @@ export default async function HomePage() {
 
             {featuredProperties.length === 0 ? (
               <Reveal>
-                <div className="bg-white border border-[#E2DBD0] rounded-xl p-10 sm:p-14 text-center max-w-3xl mx-auto space-y-5">
+                <div className="bg-white border border-[#E2DBD0] rounded-2xl p-10 sm:p-14 text-center max-w-3xl mx-auto space-y-5">
                   <p className="text-xs uppercase tracking-[0.2em] text-[#B89B6A] font-medium">
                     Portfólio em Atualização
                   </p>
@@ -267,7 +267,7 @@ export default async function HomePage() {
                     <WhatsAppActionLink
                       href={generalWaUrl}
                       location="empty_featured"
-                      className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#17344D] text-white text-xs uppercase tracking-[0.16em] font-medium hover:bg-[#102238] transition-colors"
+                      className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-[#17344D] text-white text-xs uppercase tracking-[0.16em] font-medium hover:bg-[#102238] transition-colors"
                     >
                       <MessageCircle className="w-4 h-4" />
                       <span>Solicitar atendimento personalizado</span>
@@ -288,7 +288,7 @@ export default async function HomePage() {
         </section>
 
         {/* 5. CATEGORIAS */}
-        <section className="py-20 sm:py-24 bg-[#F4F1EA]">
+        <section className="py-12 sm:py-24 bg-[#F4F1EA]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
             <Reveal className="max-w-2xl">
               <p className="text-xs uppercase tracking-[0.22em] text-[#B89B6A] font-medium">
@@ -311,10 +311,10 @@ export default async function HomePage() {
                   <Reveal key={cat.type} delay={(idx % 3) * 0.07}>
                     <Link
                       href={href}
-                      className="group block h-full bg-white border border-[#E2DBD0] hover:border-[#B89B6A] rounded-xl p-7 transition-all duration-300 hover:shadow-[0_14px_34px_rgba(30,58,95,0.06)]"
+                      className="group block h-full bg-white border border-[#E2DBD0] hover:border-[#B89B6A] rounded-2xl p-7 transition-all duration-300 hover:shadow-[0_14px_34px_rgba(30,58,95,0.06)]"
                     >
                       <div className="flex items-center justify-between mb-5">
-                        <div className="w-11 h-11 rounded-xl bg-[#F4F1EA] border border-[#E2DBD0] flex items-center justify-center text-[#17344D] group-hover:bg-[#17344D] group-hover:text-white transition-colors">
+                        <div className="w-11 h-11 rounded-2xl bg-[#F4F1EA] border border-[#E2DBD0] flex items-center justify-center text-[#17344D] group-hover:bg-[#17344D] group-hover:text-white transition-colors">
                           <Icon className="w-5 h-5 stroke-[1.5]" />
                         </div>
                         <ArrowRight className="w-4 h-4 text-[#B89B6A] transition-transform duration-300 group-hover:translate-x-1" />
@@ -369,7 +369,7 @@ export default async function HomePage() {
                 const Icon = item.icon;
                 return (
                   <Reveal key={item.step} delay={idx * 0.1}>
-                    <div className="bg-[#F4F1EA] border border-[#E2DBD0] rounded-xl p-8 h-full space-y-4">
+                    <div className="bg-[#F4F1EA] border border-[#E2DBD0] rounded-2xl p-8 h-full space-y-4">
                       <div className="flex items-center justify-between">
                         <span className="font-serif text-3xl text-[#B89B6A]">
                           {item.step}
@@ -393,12 +393,12 @@ export default async function HomePage() {
         </section>
 
         {/* 7. SOBRE O CORRETOR */}
-        <section id="sobre" className="py-20 sm:py-28 bg-[#102238]">
+        <section id="sobre" className="py-12 sm:py-28 bg-[#102238]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-12 items-center">
               {/* Espaço reservado para fotografia profissional posteriormente */}
               <Reveal className="lg:col-span-5">
-                <div className="aspect-[4/5] max-w-md mx-auto rounded-xl border border-[#D5C3A1] bg-[#17344D] p-8 flex flex-col items-center justify-center text-center relative overflow-hidden">
+                <div className="aspect-[4/5] max-w-md mx-auto rounded-2xl border border-[#D5C3A1] bg-[#17344D] p-8 flex flex-col items-center justify-center text-center relative overflow-hidden">
                   <div className="absolute inset-4 border border-[#D5C3A1]/50 pointer-events-none" />
                   <div className="w-20 h-20 rounded-full border border-[#B89B6A] bg-[#17344D] text-[#D5C3A1] flex items-center justify-center font-serif text-3xl tracking-wider mb-6">
                     EH
@@ -445,7 +445,7 @@ export default async function HomePage() {
                   <WhatsAppActionLink
                     href={generalWaUrl}
                     location="about_section"
-                    className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#17344D] text-white text-xs uppercase tracking-[0.16em] font-medium hover:bg-[#102238] transition-colors"
+                    className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-[#17344D] text-white text-xs uppercase tracking-[0.16em] font-medium hover:bg-[#102238] transition-colors"
                   >
                     <MessageCircle className="w-4 h-4" />
                     <span>Falar diretamente com Erick</span>
@@ -455,7 +455,7 @@ export default async function HomePage() {
                     href={BRAND.instagramUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl border border-[#E2DBD0] bg-white text-[#102238] text-xs uppercase tracking-[0.16em] font-medium hover:border-[#17344D] transition-colors"
+                    className="inline-flex items-center gap-2 px-5 py-3.5 rounded-2xl border border-[#E2DBD0] bg-white text-[#102238] text-xs uppercase tracking-[0.16em] font-medium hover:border-[#17344D] transition-colors"
                   >
                     <Instagram className="w-4 h-4" />
                     <span>{BRAND.instagramHandle}</span>
@@ -469,10 +469,10 @@ export default async function HomePage() {
         {/* 8. CTA FINAL + CONTATO */}
         <section
           id="contato"
-          className="py-20 sm:py-24 bg-[#17344D] text-white relative overflow-hidden"
+          className="py-12 sm:py-24 bg-[#17344D] text-white relative overflow-hidden"
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-12 items-start">
               <Reveal className="lg:col-span-6 space-y-6">
                 <p className="text-xs uppercase tracking-[0.22em] text-[#D5C3A1] font-medium">
                   Atendimento Exclusivo
@@ -491,7 +491,7 @@ export default async function HomePage() {
                   <WhatsAppActionLink
                     href={generalWaUrl}
                     location="final_cta"
-                    className="inline-flex items-center gap-3 px-7 py-4 rounded-xl bg-[#F4F1EA] text-[#17344D] text-xs uppercase tracking-[0.16em] font-semibold hover:bg-[#EAE3D5] transition-colors"
+                    className="inline-flex items-center gap-3 px-7 py-4 rounded-2xl bg-[#F4F1EA] text-[#17344D] text-xs uppercase tracking-[0.16em] font-semibold hover:bg-[#EAE3D5] transition-colors"
                   >
                     <MessageCircle className="w-4 h-4 text-[#25D366]" />
                     <span>Conversar pelo WhatsApp · {BRAND.whatsappDisplay}</span>
@@ -504,7 +504,7 @@ export default async function HomePage() {
               </Reveal>
 
               <Reveal delay={0.1} className="lg:col-span-6">
-                <div className="bg-white text-[#23262B] rounded-xl p-6 sm:p-8 border border-[#E2DBD0] shadow-2xl">
+                <div className="bg-white text-[#23262B] rounded-2xl p-6 sm:p-8 border border-[#E2DBD0] shadow-2xl">
                   <h3 className="font-serif text-2xl text-[#17344D] mb-1">
                     Envie sua solicitação
                   </h3>

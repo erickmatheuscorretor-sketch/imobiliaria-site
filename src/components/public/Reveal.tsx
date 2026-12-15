@@ -27,7 +27,7 @@ export function Reveal({
   if (immediate) {
     return (
       <motion.div
-        initial={{ opacity: 0, y: yOffset }}
+        initial={{ opacity: 1, y: yOffset }}
         animate={{ opacity: 1, y: 0 }}
         transition={{
           duration: 0.75,
@@ -43,7 +43,7 @@ export function Reveal({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: yOffset }}
+      initial={{ opacity: 1, y: yOffset }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.12 }}
       transition={{

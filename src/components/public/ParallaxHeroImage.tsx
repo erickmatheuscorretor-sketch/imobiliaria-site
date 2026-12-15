@@ -31,7 +31,7 @@ export function ParallaxHeroImage({
         src={src}
         alt={alt}
         style={prefersReduced ? undefined : { y, scale }}
-        className="w-full h-full object-cover will-change-transform"
+        className="w-full h-full object-cover object-[65%_center] sm:object-center will-change-transform"
       />
     </div>
   );

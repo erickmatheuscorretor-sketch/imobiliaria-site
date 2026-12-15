@@ -47,7 +47,7 @@ export function SiteHeader({ transparentOverHero = false }: SiteHeaderProps) {
       className={`fixed top-0 inset-x-0 z-40 transition-all duration-500 ${headerClasses}`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="h-20 flex items-center justify-between gap-4">
+        <div className="h-16 sm:h-20 flex items-center justify-between gap-4">
           
         {/* Logotipo / Marca */}
 <Link
@@ -61,7 +61,7 @@ export function SiteHeader({ transparentOverHero = false }: SiteHeaderProps) {
     width={1536}
     height={1024}
     priority
-    className="h-[88px] sm:h-[100px] w-auto max-w-[190px] object-contain transition-transform duration-300 hover:scale-105"
+    className="h-[64px] sm:h-[80px] w-auto max-w-[190px] object-contain transition-transform duration-300 hover:scale-105"
   />
 </Link>
 
@@ -139,7 +139,7 @@ export function SiteHeader({ transparentOverHero = false }: SiteHeaderProps) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram oficial"
-              className={`p-2 rounded-xl border ${
+              className={`w-11 h-11 flex items-center justify-center rounded-2xl border ${
                 isTransparent
                   ? "border-white/25 text-white"
                   : "border-white/25 text-white"
@@ -151,7 +151,7 @@ export function SiteHeader({ transparentOverHero = false }: SiteHeaderProps) {
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-label={mobileOpen ? "Fechar menu" : "Abrir menu"}
-              className={`p-2 rounded-xl border ${
+              className={`w-11 h-11 flex items-center justify-center rounded-2xl border ${
                 isTransparent
                   ? "border-white/25 text-white"
                   : "border-white/25 text-white"
@@ -169,7 +169,7 @@ export function SiteHeader({ transparentOverHero = false }: SiteHeaderProps) {
 
       {/* Drawer Mobile / Tablet */}
       {mobileOpen && (
-        <div className="xl:hidden bg-[#F4F1EA] text-[#23262B] border-t border-[#E2DBD0] px-4 py-6 shadow-lg">
+        <div className="xl:hidden max-h-[calc(100dvh-64px)] overflow-y-auto bg-[#F4F1EA] text-[#23262B] border-t border-[#E2DBD0] px-4 py-6 shadow-lg">
           <nav className="flex flex-col space-y-3" aria-label="Menu móvel">
             {NAV_LINKS.map((link) => (
               <Link

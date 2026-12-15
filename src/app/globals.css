@@ -63,3 +63,15 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Mobile-first: content remains readable even before hydration. */
+.reveal-safe { opacity: 1 !important; }
+@media (max-width: 639px) {
+  .reveal-safe { transform: none !important; }
+  .home-hero { min-height: 0; }
+  .home-hero form select, .home-hero form input { min-height: 44px; font-size: 16px; }
+  .home-hero form > div > div { min-width: 0; }
+  main section[id] { scroll-margin-top: 76px; }
+  main input:not([type=checkbox]):not([type=radio]), main select, main textarea { font-size: 16px; max-width: 100%; }
+  main img { max-width: 100%; }
+}
