@@ -120,6 +120,13 @@ export function LeadContactForm({
         </div>
       )}
 
+      {propertyId && (
+        <div className="flex flex-wrap gap-2">
+          {["Quando posso visitar?", "Ainda está disponível?", "Aceita financiamento?", "Aceita troca?", "Qual o andar?"].map(question => (
+            <button key={question} type="button" onClick={() => setMessage(current => current.includes(question) ? current : `${current.trim()} ${question}`.trim())} className="rounded-full bg-[#DCE3EA] hover:bg-[#CCD5DF] px-3 py-2 text-xs text-[#172B40] font-medium">{question} +</button>
+          ))}
+        </div>
+      )}
       <div>
         <label
           htmlFor="lead-name"
