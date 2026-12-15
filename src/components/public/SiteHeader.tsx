@@ -36,8 +36,8 @@ export function SiteHeader({ transparentOverHero = false }: SiteHeaderProps) {
   const isTransparent = transparentOverHero && !scrolled && !mobileOpen;
 
   const headerClasses = isTransparent
-    ? "bg-gradient-to-b from-[#152842]/75 via-[#152842]/40 to-transparent text-white border-b border-white/10"
-    : "bg-[#FAF8F4]/95 backdrop-blur-md text-[#1E3A5F] border-b border-[#E2DBD0] shadow-[0_4px_20px_rgba(30,58,95,0.06)]";
+    ? "bg-gradient-to-b from-[#102238]/75 via-[#102238]/40 to-transparent text-white border-b border-white/10"
+    : "bg-[#102238]/95 backdrop-blur-md text-white border-b border-[#B89B6A]/30 shadow-[0_4px_20px_rgba(30,58,95,0.06)]";
 
   const waHref = buildGeneralWhatsAppUrl();
 
@@ -50,10 +50,10 @@ export function SiteHeader({ transparentOverHero = false }: SiteHeaderProps) {
           {/* Logotipo / Marca */}
           <Link href="/" className="group flex items-center gap-3 min-w-0">
             <div
-              className={`w-10 h-10 rounded-sm border flex items-center justify-center shrink-0 transition-colors duration-300 ${
+              className={`w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 transition-colors duration-300 ${
                 isTransparent
-                  ? "border-[#D5C3A1]/70 bg-[#152842]/50 text-[#D5C3A1]"
-                  : "border-[#B89B6A]/60 bg-[#1E3A5F] text-[#D5C3A1]"
+                  ? "border-[#D5C3A1]/70 bg-[#102238]/50 text-[#D5C3A1]"
+                  : "border-[#B89B6A]/60 bg-[#17344D] text-[#D5C3A1]"
               }`}
             >
               <span className="font-serif text-lg tracking-wider font-semibold">
@@ -66,7 +66,7 @@ export function SiteHeader({ transparentOverHero = false }: SiteHeaderProps) {
               </span>
               <span
                 className={`block text-[10px] uppercase tracking-[0.2em] ${
-                  isTransparent ? "text-[#E6DFD1]" : "text-[#64635E]"
+                  isTransparent ? "text-[#E6DFD1]" : "text-[#D5C3A1]"
                 }`}
               >
                 {BRAND.creci}
@@ -86,7 +86,7 @@ export function SiteHeader({ transparentOverHero = false }: SiteHeaderProps) {
                 className={`text-[13px] tracking-wide transition-colors whitespace-nowrap ${
                   isTransparent
                     ? "text-white/90 hover:text-[#D5C3A1]"
-                    : "text-[#23262B] hover:text-[#4A6B8A]"
+                    : "text-white/90 hover:text-[#D5C3A1]"
                 }`}
               >
                 {link.label}
@@ -101,10 +101,10 @@ export function SiteHeader({ transparentOverHero = false }: SiteHeaderProps) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`Instagram oficial ${BRAND.instagramHandle}`}
-              className={`p-2.5 rounded-sm border transition-colors ${
+              className={`p-2.5 rounded-xl border transition-colors ${
                 isTransparent
                   ? "border-white/25 text-white hover:bg-white/10"
-                  : "border-[#E2DBD0] text-[#1E3A5F] hover:bg-[#F3EFE6]"
+                  : "border-white/25 text-white hover:bg-white/10"
               }`}
             >
               <Instagram className="w-4 h-4" />
@@ -117,10 +117,10 @@ export function SiteHeader({ transparentOverHero = false }: SiteHeaderProps) {
               onClick={() =>
                 trackEvent("whatsapp_click", { location: "header" })
               }
-              className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-sm text-xs uppercase tracking-[0.14em] font-medium transition-all duration-300 ${
+              className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs uppercase tracking-[0.14em] font-medium transition-all duration-300 ${
                 isTransparent
-                  ? "bg-white text-[#1E3A5F] hover:bg-[#FAF8F4]"
-                  : "bg-[#1E3A5F] text-white hover:bg-[#152842]"
+                  ? "bg-white text-[#17344D] hover:bg-[#F4F1EA]"
+                  : "bg-[#D5C3A1] text-[#102238] hover:bg-[#EAE4D9]"
               }`}
             >
               <MessageCircle className="w-3.5 h-3.5" />
@@ -131,7 +131,7 @@ export function SiteHeader({ transparentOverHero = false }: SiteHeaderProps) {
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-label={mobileOpen ? "Fechar menu" : "Abrir menu"}
-              className="xl:hidden p-2.5 rounded-sm border border-current/20"
+              className="xl:hidden p-2.5 rounded-xl border border-current/20"
             >
               {mobileOpen ? (
                 <X className="w-5 h-5" />
@@ -148,10 +148,10 @@ export function SiteHeader({ transparentOverHero = false }: SiteHeaderProps) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram oficial"
-              className={`p-2 rounded-sm border ${
+              className={`p-2 rounded-xl border ${
                 isTransparent
                   ? "border-white/25 text-white"
-                  : "border-[#E2DBD0] text-[#1E3A5F]"
+                  : "border-white/25 text-white"
               }`}
             >
               <Instagram className="w-4 h-4" />
@@ -160,10 +160,10 @@ export function SiteHeader({ transparentOverHero = false }: SiteHeaderProps) {
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-label={mobileOpen ? "Fechar menu" : "Abrir menu"}
-              className={`p-2 rounded-sm border ${
+              className={`p-2 rounded-xl border ${
                 isTransparent
                   ? "border-white/25 text-white"
-                  : "border-[#E2DBD0] text-[#1E3A5F]"
+                  : "border-white/25 text-white"
               }`}
             >
               {mobileOpen ? (
@@ -178,14 +178,14 @@ export function SiteHeader({ transparentOverHero = false }: SiteHeaderProps) {
 
       {/* Drawer Mobile / Tablet */}
       {mobileOpen && (
-        <div className="xl:hidden bg-[#FAF8F4] text-[#23262B] border-t border-[#E2DBD0] px-4 py-6 shadow-lg">
+        <div className="xl:hidden bg-[#F4F1EA] text-[#23262B] border-t border-[#E2DBD0] px-4 py-6 shadow-lg">
           <nav className="flex flex-col space-y-3" aria-label="Menu móvel">
             {NAV_LINKS.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileOpen(false)}
-                className="py-2 text-base font-medium text-[#1E3A5F] border-b border-[#EFEAE0]"
+                className="py-2 text-base font-medium text-[#17344D] border-b border-[#EFEAE0]"
               >
                 {link.label}
               </Link>
@@ -198,7 +198,7 @@ export function SiteHeader({ transparentOverHero = false }: SiteHeaderProps) {
                 onClick={() =>
                   trackEvent("whatsapp_click", { location: "mobile_menu" })
                 }
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-sm bg-[#1E3A5F] text-white text-xs uppercase tracking-[0.14em] font-medium"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#17344D] text-white text-xs uppercase tracking-[0.14em] font-medium"
               >
                 <MessageCircle className="w-4 h-4" />
                 <span>Conversar no WhatsApp</span>
@@ -207,7 +207,7 @@ export function SiteHeader({ transparentOverHero = false }: SiteHeaderProps) {
                 href={BRAND.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-sm border border-[#E2DBD0] text-[#1E3A5F] text-xs uppercase tracking-[0.14em] font-medium"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-[#E2DBD0] text-[#17344D] text-xs uppercase tracking-[0.14em] font-medium"
               >
                 <Instagram className="w-4 h-4" />
                 <span>{BRAND.instagramHandle}</span>

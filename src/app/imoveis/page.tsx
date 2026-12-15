@@ -100,7 +100,7 @@ export default async function CatalogPage({ searchParams }: CatalogPageProps) {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF8F4]">
+    <div className="min-h-screen flex flex-col bg-[#F4F1EA]">
       <SiteHeader />
 
       <main className="flex-1 pt-28 pb-20">
@@ -109,7 +109,7 @@ export default async function CatalogPage({ searchParams }: CatalogPageProps) {
             <p className="text-xs uppercase tracking-[0.22em] text-[#B89B6A] font-medium">
               {BRAND.name} · {BRAND.city}
             </p>
-            <h1 className="font-serif text-4xl sm:text-5xl text-[#1E3A5F]">
+            <h1 className="font-serif text-4xl sm:text-5xl text-[#17344D]">
               Catálogo de Imóveis
             </h1>
             <p className="text-sm sm:text-base text-[#64635E] max-w-2xl">
@@ -135,8 +135,8 @@ export default async function CatalogPage({ searchParams }: CatalogPageProps) {
           </div>
 
           {items.length === 0 ? (
-            <div className="bg-white border border-[#E2DBD0] rounded-sm p-10 sm:p-14 text-center space-y-4">
-              <h2 className="font-serif text-3xl text-[#1E3A5F]">
+            <div className="bg-white border border-[#E2DBD0] rounded-xl p-10 sm:p-14 text-center space-y-4">
+              <h2 className="font-serif text-3xl text-[#17344D]">
                 Nenhum imóvel encontrado para os filtros informados
               </h2>
               <p className="text-sm text-[#64635E] max-w-xl mx-auto leading-relaxed">
@@ -147,14 +147,14 @@ export default async function CatalogPage({ searchParams }: CatalogPageProps) {
               <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
                 <Link
                   href="/imoveis"
-                  className="px-5 py-3 rounded-sm border border-[#E2DBD0] text-xs uppercase tracking-[0.14em] text-[#1E3A5F] hover:bg-[#FAF8F4]"
+                  className="px-5 py-3 rounded-xl border border-[#E2DBD0] text-xs uppercase tracking-[0.14em] text-[#17344D] hover:bg-[#F4F1EA]"
                 >
                   Ver catálogo completo
                 </Link>
                 <WhatsAppActionLink
                   href={waHref}
                   location="catalog_empty"
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-sm bg-[#1E3A5F] text-white text-xs uppercase tracking-[0.14em] font-medium hover:bg-[#152842]"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#17344D] text-white text-xs uppercase tracking-[0.14em] font-medium hover:bg-[#102238]"
                 >
                   <MessageCircle className="w-4 h-4" />
                   <span>Conversar no WhatsApp</span>
@@ -177,7 +177,7 @@ export default async function CatalogPage({ searchParams }: CatalogPageProps) {
                   {page > 1 && (
                     <Link
                       href={buildPageHref(page - 1)}
-                      className="px-4 py-2 rounded-sm border border-[#E2DBD0] bg-white text-xs uppercase tracking-[0.14em] text-[#1E3A5F] hover:bg-[#F3EFE6]"
+                      className="px-4 py-2 rounded-xl border border-[#E2DBD0] bg-white text-xs uppercase tracking-[0.14em] text-[#17344D] hover:bg-[#EAE4D9]"
                     >
                       Anterior
                     </Link>
@@ -188,7 +188,7 @@ export default async function CatalogPage({ searchParams }: CatalogPageProps) {
                   {page < totalPages && (
                     <Link
                       href={buildPageHref(page + 1)}
-                      className="px-4 py-2 rounded-sm border border-[#E2DBD0] bg-white text-xs uppercase tracking-[0.14em] text-[#1E3A5F] hover:bg-[#F3EFE6]"
+                      className="px-4 py-2 rounded-xl border border-[#E2DBD0] bg-white text-xs uppercase tracking-[0.14em] text-[#17344D] hover:bg-[#EAE4D9]"
                     >
                       Próxima
                     </Link>

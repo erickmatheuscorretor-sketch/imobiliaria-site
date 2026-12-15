@@ -68,7 +68,7 @@ export function CatalogFilterBar({
     <form
       onSubmit={applyFilters}
       aria-label="Filtros avançados de imóveis"
-      className="bg-white border border-[#E2DBD0] rounded-sm p-5 sm:p-6 space-y-4 shadow-xs"
+      className="bg-white border border-[#E2DBD0] rounded-xl p-5 sm:p-6 space-y-4 shadow-xs"
     >
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div>
@@ -78,7 +78,7 @@ export function CatalogFilterBar({
           <select
             value={purpose}
             onChange={(e) => setPurpose(e.target.value)}
-            className="w-full px-3 py-2.5 rounded-sm border border-[#E2DBD0] bg-[#FAF8F4] text-sm"
+            className="w-full px-3 py-2.5 rounded-xl border border-[#E2DBD0] bg-[#F4F1EA] text-sm"
           >
             <option value="">Comprar ou Alugar</option>
             <option value="venda">Comprar</option>
@@ -93,7 +93,7 @@ export function CatalogFilterBar({
           <select
             value={propertyType}
             onChange={(e) => setPropertyType(e.target.value)}
-            className="w-full px-3 py-2.5 rounded-sm border border-[#E2DBD0] bg-[#FAF8F4] text-sm"
+            className="w-full px-3 py-2.5 rounded-xl border border-[#E2DBD0] bg-[#F4F1EA] text-sm"
           >
             <option value="">Todos os tipos</option>
             {Object.entries(PROPERTY_TYPE_LABELS).map(([k, label]) => (
@@ -114,7 +114,7 @@ export function CatalogFilterBar({
             value={neighborhood}
             onChange={(e) => setNeighborhood(e.target.value)}
             placeholder="Todos os bairros"
-            className="w-full px-3 py-2.5 rounded-sm border border-[#E2DBD0] bg-[#FAF8F4] text-sm"
+            className="w-full px-3 py-2.5 rounded-xl border border-[#E2DBD0] bg-[#F4F1EA] text-sm"
           />
           {neighborhoods.length > 0 && (
             <datalist id="catalog-neighborhoods">
@@ -132,7 +132,7 @@ export function CatalogFilterBar({
           <select
             value={bedrooms}
             onChange={(e) => setBedrooms(e.target.value)}
-            className="w-full px-3 py-2.5 rounded-sm border border-[#E2DBD0] bg-[#FAF8F4] text-sm"
+            className="w-full px-3 py-2.5 rounded-xl border border-[#E2DBD0] bg-[#F4F1EA] text-sm"
           >
             <option value="">Qualquer quantidade</option>
             <option value="1">1+ dormitório</option>
@@ -153,7 +153,7 @@ export function CatalogFilterBar({
             value={minPrice}
             onChange={(e) => setMinPrice(e.target.value)}
             placeholder="Ex.: 500000"
-            className="w-full px-3 py-2.5 rounded-sm border border-[#E2DBD0] bg-[#FAF8F4] text-sm"
+            className="w-full px-3 py-2.5 rounded-xl border border-[#E2DBD0] bg-[#F4F1EA] text-sm"
           />
         </div>
 
@@ -168,7 +168,7 @@ export function CatalogFilterBar({
             value={maxPrice}
             onChange={(e) => setMaxPrice(e.target.value)}
             placeholder="Ex.: 3000000"
-            className="w-full px-3 py-2.5 rounded-sm border border-[#E2DBD0] bg-[#FAF8F4] text-sm"
+            className="w-full px-3 py-2.5 rounded-xl border border-[#E2DBD0] bg-[#F4F1EA] text-sm"
           />
         </div>
 
@@ -181,7 +181,7 @@ export function CatalogFilterBar({
             value={code}
             onChange={(e) => setCode(e.target.value)}
             placeholder="Ex.: EH-1001"
-            className="w-full px-3 py-2.5 rounded-sm border border-[#E2DBD0] bg-[#FAF8F4] text-sm font-mono"
+            className="w-full px-3 py-2.5 rounded-xl border border-[#E2DBD0] bg-[#F4F1EA] text-sm font-mono"
           />
         </div>
 
@@ -192,7 +192,7 @@ export function CatalogFilterBar({
           <select
             value={sort}
             onChange={(e) => setSort(e.target.value)}
-            className="w-full px-3 py-2.5 rounded-sm border border-[#E2DBD0] bg-[#FAF8F4] text-sm"
+            className="w-full px-3 py-2.5 rounded-xl border border-[#E2DBD0] bg-[#F4F1EA] text-sm"
           >
             <option value="recent">Mais recentes</option>
             <option value="price_asc">Menor valor</option>
@@ -207,7 +207,7 @@ export function CatalogFilterBar({
             type="checkbox"
             checked={luxury}
             onChange={(e) => setLuxury(e.target.checked)}
-            className="w-4 h-4 accent-[#1E3A5F]"
+            className="w-4 h-4 accent-[#17344D]"
           />
           <span>Apenas imóveis de luxo / acima de R$ 1 milhão</span>
         </label>
@@ -216,7 +216,7 @@ export function CatalogFilterBar({
           <button
             type="button"
             onClick={handleReset}
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-sm border border-[#E2DBD0] text-xs uppercase tracking-[0.14em] text-[#64635E] hover:text-[#1E3A5F]"
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-[#E2DBD0] text-xs uppercase tracking-[0.14em] text-[#64635E] hover:text-[#17344D]"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span>Limpar</span>
@@ -224,7 +224,7 @@ export function CatalogFilterBar({
 
           <button
             type="submit"
-            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-sm bg-[#1E3A5F] text-white text-xs uppercase tracking-[0.14em] font-medium hover:bg-[#152842] transition-colors"
+            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#17344D] text-white text-xs uppercase tracking-[0.14em] font-medium hover:bg-[#102238] transition-colors"
           >
             <Search className="w-3.5 h-3.5" />
             <span>Aplicar filtros</span>

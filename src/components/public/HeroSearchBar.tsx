@@ -38,7 +38,7 @@ export function HeroSearchBar({ neighborhoods }: HeroSearchBarProps) {
     <form
       onSubmit={handleSearch}
       aria-label="Busca de imóveis"
-      className="w-full max-w-5xl mx-auto bg-white/95 backdrop-blur-md border border-[#E2DBD0] rounded-sm shadow-[0_24px_60px_rgba(21,40,66,0.22)] p-3 sm:p-4"
+      className="w-full max-w-5xl mx-auto bg-white/95 backdrop-blur-md border border-[#E2DBD0] rounded-xl shadow-[0_24px_60px_rgba(21,40,66,0.22)] p-3 sm:p-4"
     >
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-end">
         {/* Finalidade */}
@@ -53,7 +53,7 @@ export function HeroSearchBar({ neighborhoods }: HeroSearchBarProps) {
             id="hero-purpose"
             value={purpose}
             onChange={(e) => setPurpose(e.target.value)}
-            className="w-full px-3 py-2.5 rounded-sm border border-[#E2DBD0] bg-[#FAF8F4] text-sm text-[#23262B] focus:outline-none focus:border-[#1E3A5F]"
+            className="w-full px-3 py-2.5 rounded-xl border border-[#E2DBD0] bg-[#F4F1EA] text-sm text-[#23262B] focus:outline-none focus:border-[#17344D]"
           >
             <option value="venda">Comprar</option>
             <option value="locacao">Alugar</option>
@@ -72,7 +72,7 @@ export function HeroSearchBar({ neighborhoods }: HeroSearchBarProps) {
             id="hero-type"
             value={propertyType}
             onChange={(e) => setPropertyType(e.target.value)}
-            className="w-full px-3 py-2.5 rounded-sm border border-[#E2DBD0] bg-[#FAF8F4] text-sm text-[#23262B] focus:outline-none focus:border-[#1E3A5F]"
+            className="w-full px-3 py-2.5 rounded-xl border border-[#E2DBD0] bg-[#F4F1EA] text-sm text-[#23262B] focus:outline-none focus:border-[#17344D]"
           >
             <option value="">Todos os tipos</option>
             {Object.entries(PROPERTY_TYPE_LABELS).map(([k, label]) => (
@@ -98,7 +98,7 @@ export function HeroSearchBar({ neighborhoods }: HeroSearchBarProps) {
             value={neighborhood}
             onChange={(e) => setNeighborhood(e.target.value)}
             placeholder="Ex.: Parque do Povo"
-            className="w-full px-3 py-2.5 rounded-sm border border-[#E2DBD0] bg-[#FAF8F4] text-sm text-[#23262B] focus:outline-none focus:border-[#1E3A5F]"
+            className="w-full px-3 py-2.5 rounded-xl border border-[#E2DBD0] bg-[#F4F1EA] text-sm text-[#23262B] focus:outline-none focus:border-[#17344D]"
           />
           {neighborhoods.length > 0 && (
             <datalist id="pp-neighborhoods">
@@ -121,7 +121,7 @@ export function HeroSearchBar({ neighborhoods }: HeroSearchBarProps) {
             id="hero-max"
             value={maxPrice}
             onChange={(e) => setMaxPrice(e.target.value)}
-            className="w-full px-3 py-2.5 rounded-sm border border-[#E2DBD0] bg-[#FAF8F4] text-sm text-[#23262B] focus:outline-none focus:border-[#1E3A5F]"
+            className="w-full px-3 py-2.5 rounded-xl border border-[#E2DBD0] bg-[#F4F1EA] text-sm text-[#23262B] focus:outline-none focus:border-[#17344D]"
           >
             <option value="">Sem limite</option>
             <option value="600000">Até R$ 600 mil</option>
@@ -136,7 +136,7 @@ export function HeroSearchBar({ neighborhoods }: HeroSearchBarProps) {
         <div className="sm:col-span-2 lg:col-span-2 flex gap-2">
           <button
             type="submit"
-            className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-sm bg-[#1E3A5F] text-white text-xs uppercase tracking-[0.14em] font-medium hover:bg-[#152842] transition-colors h-[42px]"
+            className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#17344D] text-white text-xs uppercase tracking-[0.14em] font-medium hover:bg-[#102238] transition-colors h-[42px]"
           >
             <Search className="w-4 h-4" />
             <span>Buscar</span>
@@ -147,10 +147,10 @@ export function HeroSearchBar({ neighborhoods }: HeroSearchBarProps) {
             aria-expanded={showMore}
             aria-label="Mais critérios de busca"
             title="Mais filtros (valor mínimo, dormitórios, código)"
-            className={`px-3 rounded-sm border transition-colors h-[42px] ${
+            className={`px-3 rounded-xl border transition-colors h-[42px] ${
               showMore
-                ? "border-[#1E3A5F] bg-[#1E3A5F]/10 text-[#1E3A5F]"
-                : "border-[#E2DBD0] bg-[#FAF8F4] text-[#64635E] hover:text-[#1E3A5F]"
+                ? "border-[#17344D] bg-[#17344D]/10 text-[#17344D]"
+                : "border-[#E2DBD0] bg-[#F4F1EA] text-[#64635E] hover:text-[#17344D]"
             }`}
           >
             <SlidersHorizontal className="w-4 h-4" />
@@ -176,7 +176,7 @@ export function HeroSearchBar({ neighborhoods }: HeroSearchBarProps) {
               value={minPrice}
               onChange={(e) => setMinPrice(e.target.value)}
               placeholder="Ex.: 800000"
-              className="w-full px-3 py-2 rounded-sm border border-[#E2DBD0] bg-[#FAF8F4] text-sm text-[#23262B] focus:outline-none focus:border-[#1E3A5F]"
+              className="w-full px-3 py-2 rounded-xl border border-[#E2DBD0] bg-[#F4F1EA] text-sm text-[#23262B] focus:outline-none focus:border-[#17344D]"
             />
           </div>
 
@@ -191,7 +191,7 @@ export function HeroSearchBar({ neighborhoods }: HeroSearchBarProps) {
               id="hero-bedrooms"
               value={bedrooms}
               onChange={(e) => setBedrooms(e.target.value)}
-              className="w-full px-3 py-2 rounded-sm border border-[#E2DBD0] bg-[#FAF8F4] text-sm text-[#23262B] focus:outline-none focus:border-[#1E3A5F]"
+              className="w-full px-3 py-2 rounded-xl border border-[#E2DBD0] bg-[#F4F1EA] text-sm text-[#23262B] focus:outline-none focus:border-[#17344D]"
             >
               <option value="">Qualquer quantidade</option>
               <option value="1">1+ dormitório</option>
@@ -214,7 +214,7 @@ export function HeroSearchBar({ neighborhoods }: HeroSearchBarProps) {
               value={code}
               onChange={(e) => setCode(e.target.value)}
               placeholder="Ex.: EH-1001"
-              className="w-full px-3 py-2 rounded-sm border border-[#E2DBD0] bg-[#FAF8F4] text-sm font-mono text-[#23262B] focus:outline-none focus:border-[#1E3A5F]"
+              className="w-full px-3 py-2 rounded-xl border border-[#E2DBD0] bg-[#F4F1EA] text-sm font-mono text-[#23262B] focus:outline-none focus:border-[#17344D]"
             />
           </div>
         </div>
