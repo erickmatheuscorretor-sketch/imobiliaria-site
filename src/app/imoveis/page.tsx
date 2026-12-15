@@ -100,27 +100,20 @@ export default async function CatalogPage({ searchParams }: CatalogPageProps) {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F4F1EA]">
+    <div className="min-h-screen flex flex-col bg-[#F8F8F6]">
       <SiteHeader />
 
-      <main className="flex-1 pt-28 pb-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-          <div className="space-y-3">
-            <p className="text-xs uppercase tracking-[0.22em] text-[#B89B6A] font-medium">
-              {BRAND.name} · {BRAND.city}
-            </p>
-            <h1 className="font-serif text-4xl sm:text-5xl text-[#17344D]">
-              Catálogo de Imóveis
-            </h1>
-            <p className="text-sm sm:text-base text-[#64635E] max-w-2xl">
-              Propriedades disponíveis para compra e locação em Presidente
-              Prudente e região, selecionadas com critérios rigorosos de
-              localização e qualidade construtiva.
-            </p>
+      <main className="flex-1 pt-16 sm:pt-20 pb-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5 sm:space-y-8">
+          <div className="catalog-intro -mx-4 sm:mx-0 px-5 sm:px-10 py-7 sm:py-12">
+            <p className="text-[10px] sm:text-xs uppercase tracking-[0.16em] text-[#D5C3A1]">{BRAND.city} · Curadoria imobiliária</p>
+            <h1 className="font-serif text-4xl sm:text-6xl text-white mt-2">Encontre seu imóvel</h1>
+            <p className="text-sm sm:text-base text-white/85 mt-2 max-w-xl">Propriedades selecionadas para comprar ou alugar.</p>
           </div>
 
           <CatalogFilterBar
             neighborhoods={neighborhoods}
+            key={JSON.stringify(params)}
             initialValues={params}
           />
 

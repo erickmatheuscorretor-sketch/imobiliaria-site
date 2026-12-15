@@ -14,10 +14,10 @@ export function PropertyCard({ property }: PropertyCardProps) {
   const areaValue = property.built_area ?? property.total_area;
 
   return (
-    <article className="group bg-white border border-[#E2DBD0] rounded-xl overflow-hidden flex flex-col transition-all duration-500 hover:border-[#B89B6A]/70 shadow-md hover:-translate-y-1 hover:shadow-xl">
+    <article className="group bg-white border border-[#E2DBD0] rounded-2xl overflow-hidden flex flex-col transition-all duration-300 hover:border-[#B89B6A]/70 shadow-sm hover:shadow-lg">
       <Link
         href={`/imovel/${property.slug}`}
-        className="relative aspect-[16/10] bg-[#EAE3D5] overflow-hidden block"
+        className="relative aspect-[4/3] sm:aspect-[16/10] bg-[#EAE3D5] overflow-hidden block"
       >
         {cover?.url ? (
           <img
@@ -48,7 +48,7 @@ export function PropertyCard({ property }: PropertyCardProps) {
         </span>
       </Link>
 
-      <div className="p-6 flex flex-col flex-1 justify-between space-y-5">
+      <div className="p-4 sm:p-6 flex flex-col flex-1 justify-between space-y-5">
         <div className="space-y-2">
           <p className="text-[11px] uppercase tracking-[0.18em] text-[#4A6B8A] font-medium">
             {PROPERTY_TYPE_LABELS[property.property_type]}
@@ -109,9 +109,9 @@ export function PropertyCard({ property }: PropertyCardProps) {
           </div>
 
           {/* Preço e CTA */}
-          <div className="pt-3 border-t border-[#EFEAE0] flex items-center justify-between gap-3">
+          <div className="pt-3 border-t border-[#EFEAE0] flex flex-wrap items-center justify-between gap-3">
             <div>
-              <p className="font-serif text-3xl font-semibold text-[#17344D]">
+              <p className="font-serif text-2xl sm:text-3xl font-semibold text-[#17344D]">
                 {formatCurrencyBRL(property.price)}
               </p>
               {property.purpose === "locacao" && (
@@ -121,7 +121,7 @@ export function PropertyCard({ property }: PropertyCardProps) {
 
             <Link
               href={`/imovel/${property.slug}`}
-              className="px-4 py-2.5 rounded-xl bg-[#17344D] text-white text-xs uppercase tracking-[0.14em] font-medium hover:bg-[#102238] transition-colors whitespace-nowrap"
+              className="px-4 py-2.5 rounded-full bg-[#17344D] text-white text-xs uppercase tracking-[0.14em] font-medium hover:bg-[#102238] transition-colors whitespace-nowrap"
             >
               Ver detalhes
             </Link>

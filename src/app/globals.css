@@ -75,3 +75,16 @@
   main input:not([type=checkbox]):not([type=radio]), main select, main textarea { font-size: 16px; max-width: 100%; }
   main img { max-width: 100%; }
 }
+
+/* Public catalog: photography first, controls second. */
+.catalog-intro { background: linear-gradient(90deg, rgba(16,34,56,.96), rgba(16,34,56,.65)), url('/images/hero-villa.jpg') center 55% / cover; }
+.catalog-filters { color: #17344D; }
+.catalog-tab, .catalog-toggle { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 8px 14px; border: 1px solid #d9dee3; border-radius: 999px; background: white; font-size: 13px; font-weight: 600; cursor: pointer; transition: background .2s, color .2s; }
+.catalog-tab-active { background: #17344D; color: white; border-color: #17344D; }
+.catalog-toggle { margin-left: auto; }
+.catalog-options { margin-top: 12px; padding: 16px; border: 1px solid #d9dee3; border-radius: 16px; background: white; }
+.catalog-options > div + div { margin-top: 16px; }
+.catalog-options select, .catalog-options input:not([type=checkbox]) { min-width: 0; min-height: 44px; border-color: #d9dee3; }
+.catalog-options label { letter-spacing: normal; text-transform: none; }
+.catalog-options .grid > div { min-width: 0; }
+@media (max-width: 639px) { .catalog-tab, .catalog-toggle { padding: 8px 11px; } .catalog-toggle { margin-left: 0; } .catalog-options { padding: 12px; } }

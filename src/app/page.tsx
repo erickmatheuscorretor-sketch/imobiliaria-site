@@ -19,7 +19,6 @@ import {
 } from "lucide-react";
 import { ConsentAndTracking } from "@/components/public/ConsentAndTracking";
 import { FloatingWhatsAppButton } from "@/components/public/FloatingWhatsAppButton";
-import { HeroSearchBar } from "@/components/public/HeroSearchBar";
 import { LeadContactForm } from "@/components/public/LeadContactForm";
 import { ParallaxHeroImage } from "@/components/public/ParallaxHeroImage";
 import { PropertyCard } from "@/components/public/PropertyCard";
@@ -30,7 +29,6 @@ import { WhatsAppActionLink } from "@/components/public/WhatsAppActionLink";
 import { BRAND, CATEGORIES_LIST } from "@/lib/constants";
 import {
   getFeaturedPublicProperties,
-  getPublicNeighborhoods,
 } from "@/lib/properties-service";
 import { buildGeneralWhatsAppUrl } from "@/lib/whatsapp";
 
@@ -46,10 +44,7 @@ const CATEGORY_ICONS = {
 };
 
 export default async function HomePage() {
-  const [featuredProperties, neighborhoods] = await Promise.all([
-    getFeaturedPublicProperties(6),
-    getPublicNeighborhoods(),
-  ]);
+  const featuredProperties = await getFeaturedPublicProperties(6);
 
   const generalWaUrl = buildGeneralWhatsAppUrl();
 
@@ -69,7 +64,7 @@ export default async function HomePage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F4F1EA]">
+    <div className="min-h-screen flex flex-col bg-[#F8F8F6]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -79,7 +74,7 @@ export default async function HomePage() {
 
       <main className="flex-1">
         {/* 1. HERO CINEMATOGRÁFICO */}
-        <section className="home-hero relative min-h-[min(620px,85svh)] sm:min-h-[88svh] flex flex-col justify-center sm:justify-end pt-24 pb-7 sm:pt-28 sm:pb-14 overflow-hidden bg-[#102238]">
+        <section className="home-hero relative min-h-[340px] sm:min-h-[520px] flex flex-col justify-center sm:justify-end pt-20 pb-7 sm:pt-28 sm:pb-14 overflow-hidden bg-[#102238]">
           <div className="absolute inset-0">
             <ParallaxHeroImage
               src="/images/hero-villa.jpg"
@@ -108,8 +103,76 @@ export default async function HomePage() {
             </Reveal>
 
             <Reveal immediate delay={0.15}>
-              <HeroSearchBar neighborhoods={neighborhoods} />
+              <div className="flex flex-wrap gap-2 sm:gap-3">
+                <Link href="/imoveis?finalidade=venda" className="rounded-full bg-white text-[#102238] px-5 py-3 text-sm font-semibold hover:bg-[#D5C3A1] transition-colors">Comprar</Link>
+                <Link href="/imoveis?finalidade=locacao" className="rounded-full border border-white/60 text-white px-5 py-3 text-sm font-semibold hover:bg-white/15 transition-colors">Alugar</Link>
+                <Link href="#destaques" className="inline-flex items-center gap-2 text-white text-sm px-2 py-3">Explorar <ArrowRight className="w-4 h-4" /></Link>
+              </div>
             </Reveal>
+          </div>
+        </section>
+
+        {/* 4. IMÓVEIS EM DESTAQUE */}
+        <section
+          id="destaques"
+          className="py-7 sm:py-14 bg-[#F8F8F6] border-b border-[#E5E7EB]"
+        >
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-10">
+            <Reveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div>
+                <p className="text-xs uppercase tracking-[0.22em] text-[#B89B6A] font-medium">
+                  Curadoria em Presidente Prudente
+                </p>
+                <h2 className="font-serif text-3xl sm:text-5xl text-[#17344D] mt-2">
+                  Imóveis disponíveis
+                </h2>
+              </div>
+
+              <Link
+                href="/imoveis"
+                className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-[#17344D] hover:text-[#4A6B8A] font-medium"
+              >
+                <span>Ver todos os imóveis</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </Reveal>
+
+            {featuredProperties.length === 0 ? (
+              <Reveal>
+                <div className="bg-white border border-[#E2DBD0] rounded-2xl p-10 sm:p-14 text-center max-w-3xl mx-auto space-y-5">
+                  <p className="text-xs uppercase tracking-[0.2em] text-[#B89B6A] font-medium">
+                    Portfólio em Atualização
+                  </p>
+                  <h3 className="font-serif text-3xl text-[#17344D]">
+                    Novas propriedades exclusivas em preparação
+                  </h3>
+                  <p className="text-sm sm:text-base text-[#64635E] leading-relaxed">
+                    Os anúncios públicos são publicados diretamente após
+                    verificação e autorização de cada proprietário. Caso busque
+                    um perfil específico em Presidente Prudente ou região,
+                    converse diretamente pelo WhatsApp.
+                  </p>
+                  <div className="pt-2">
+                    <WhatsAppActionLink
+                      href={generalWaUrl}
+                      location="empty_featured"
+                      className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-[#17344D] text-white text-xs uppercase tracking-[0.16em] font-medium hover:bg-[#102238] transition-colors"
+                    >
+                      <MessageCircle className="w-4 h-4" />
+                      <span>Solicitar atendimento personalizado</span>
+                    </WhatsAppActionLink>
+                  </div>
+                </div>
+              </Reveal>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                {featuredProperties.map((property, index) => (
+                  <Reveal key={property.id} delay={(index % 3) * 0.08}>
+                    <PropertyCard property={property} />
+                  </Reveal>
+                ))}
+              </div>
+            )}
           </div>
         </section>
 
@@ -163,7 +226,7 @@ export default async function HomePage() {
         </section>
 
         {/* 3. SEÇÃO EDITORIAL (2 COLUNAS) */}
-        <section className="py-12 sm:py-28 bg-[#F4F1EA]">
+        <section className="py-12 sm:py-28 bg-[#F8F8F6]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-12 lg:gap-16 items-center">
               <Reveal className="lg:col-span-5 space-y-6">
@@ -223,72 +286,8 @@ export default async function HomePage() {
           </div>
         </section>
 
-        {/* 4. IMÓVEIS EM DESTAQUE */}
-        <section
-          id="destaques"
-          className="py-12 sm:py-24 bg-[#EAE4D9] border-y border-[#E2DBD0]"
-        >
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-            <Reveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-              <div>
-                <p className="text-xs uppercase tracking-[0.22em] text-[#B89B6A] font-medium">
-                  Curadoria em Presidente Prudente
-                </p>
-                <h2 className="font-serif text-3xl sm:text-5xl text-[#17344D] mt-2">
-                  Imóveis em Destaque
-                </h2>
-              </div>
-
-              <Link
-                href="/imoveis"
-                className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-[#17344D] hover:text-[#4A6B8A] font-medium"
-              >
-                <span>Ver todos os imóveis</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-            </Reveal>
-
-            {featuredProperties.length === 0 ? (
-              <Reveal>
-                <div className="bg-white border border-[#E2DBD0] rounded-2xl p-10 sm:p-14 text-center max-w-3xl mx-auto space-y-5">
-                  <p className="text-xs uppercase tracking-[0.2em] text-[#B89B6A] font-medium">
-                    Portfólio em Atualização
-                  </p>
-                  <h3 className="font-serif text-3xl text-[#17344D]">
-                    Novas propriedades exclusivas em preparação
-                  </h3>
-                  <p className="text-sm sm:text-base text-[#64635E] leading-relaxed">
-                    Os anúncios públicos são publicados diretamente após
-                    verificação e autorização de cada proprietário. Caso busque
-                    um perfil específico em Presidente Prudente ou região,
-                    converse diretamente pelo WhatsApp.
-                  </p>
-                  <div className="pt-2">
-                    <WhatsAppActionLink
-                      href={generalWaUrl}
-                      location="empty_featured"
-                      className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-[#17344D] text-white text-xs uppercase tracking-[0.16em] font-medium hover:bg-[#102238] transition-colors"
-                    >
-                      <MessageCircle className="w-4 h-4" />
-                      <span>Solicitar atendimento personalizado</span>
-                    </WhatsAppActionLink>
-                  </div>
-                </div>
-              </Reveal>
-            ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-                {featuredProperties.map((property, index) => (
-                  <Reveal key={property.id} delay={(index % 3) * 0.08}>
-                    <PropertyCard property={property} />
-                  </Reveal>
-                ))}
-              </div>
-            )}
-          </div>
-        </section>
-
         {/* 5. CATEGORIAS */}
-        <section className="py-12 sm:py-24 bg-[#F4F1EA]">
+        <section className="py-12 sm:py-24 bg-[#F8F8F6]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
             <Reveal className="max-w-2xl">
               <p className="text-xs uppercase tracking-[0.22em] text-[#B89B6A] font-medium">
@@ -314,7 +313,7 @@ export default async function HomePage() {
                       className="group block h-full bg-white border border-[#E2DBD0] hover:border-[#B89B6A] rounded-2xl p-7 transition-all duration-300 hover:shadow-[0_14px_34px_rgba(30,58,95,0.06)]"
                     >
                       <div className="flex items-center justify-between mb-5">
-                        <div className="w-11 h-11 rounded-2xl bg-[#F4F1EA] border border-[#E2DBD0] flex items-center justify-center text-[#17344D] group-hover:bg-[#17344D] group-hover:text-white transition-colors">
+                        <div className="w-11 h-11 rounded-2xl bg-[#F8F8F6] border border-[#E2DBD0] flex items-center justify-center text-[#17344D] group-hover:bg-[#17344D] group-hover:text-white transition-colors">
                           <Icon className="w-5 h-5 stroke-[1.5]" />
                         </div>
                         <ArrowRight className="w-4 h-4 text-[#B89B6A] transition-transform duration-300 group-hover:translate-x-1" />
@@ -369,7 +368,7 @@ export default async function HomePage() {
                 const Icon = item.icon;
                 return (
                   <Reveal key={item.step} delay={idx * 0.1}>
-                    <div className="bg-[#F4F1EA] border border-[#E2DBD0] rounded-2xl p-8 h-full space-y-4">
+                    <div className="bg-[#F8F8F6] border border-[#E2DBD0] rounded-2xl p-8 h-full space-y-4">
                       <div className="flex items-center justify-between">
                         <span className="font-serif text-3xl text-[#B89B6A]">
                           {item.step}
@@ -491,7 +490,7 @@ export default async function HomePage() {
                   <WhatsAppActionLink
                     href={generalWaUrl}
                     location="final_cta"
-                    className="inline-flex items-center gap-3 px-7 py-4 rounded-2xl bg-[#F4F1EA] text-[#17344D] text-xs uppercase tracking-[0.16em] font-semibold hover:bg-[#EAE3D5] transition-colors"
+                    className="inline-flex items-center gap-3 px-7 py-4 rounded-2xl bg-[#F8F8F6] text-[#17344D] text-xs uppercase tracking-[0.16em] font-semibold hover:bg-[#EAE3D5] transition-colors"
                   >
                     <MessageCircle className="w-4 h-4 text-[#25D366]" />
                     <span>Conversar pelo WhatsApp · {BRAND.whatsappDisplay}</span>
