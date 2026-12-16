@@ -14,7 +14,6 @@ import {
   Tag,
 } from "lucide-react";
 import { ConsentAndTracking } from "@/components/public/ConsentAndTracking";
-import { FloatingWhatsAppButton } from "@/components/public/FloatingWhatsAppButton";
 import { LeadContactForm } from "@/components/public/LeadContactForm";
 import { PropertyCard } from "@/components/public/PropertyCard";
 import { PropertyGallery } from "@/components/public/PropertyGallery";
@@ -146,7 +145,7 @@ export default async function PropertyDetailPage({
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#E9EDF1]">
+    <div className="eh-detail min-h-screen flex flex-col bg-[#F7F5F1]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -161,7 +160,7 @@ export default async function PropertyDetailPage({
 
       <SiteHeader />
 
-      <main className="flex-1 pt-28 pb-20">
+      <main className="flex-1 pt-24 sm:pt-28 pb-28 lg:pb-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-7">
           {/* Breadcrumb */}
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -185,11 +184,11 @@ export default async function PropertyDetailPage({
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start font-sans text-[#172B40]">
             <div className="lg:col-span-8 space-y-7 min-w-0">
-              <section className="space-y-4">
+              <section className="eh-detail-panel space-y-4">
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <p className="text-xs font-semibold uppercase tracking-wider text-[#536579]">{PURPOSE_NOUN_LABELS[property.purpose]} · {PROPERTY_TYPE_LABELS[property.property_type]}</p>
-                    <p className="text-4xl sm:text-5xl font-bold tracking-tight mt-2">{formatCurrencyBRL(property.price)}{property.purpose === "locacao" && <span className="text-base font-normal"> / mês</span>}</p>
+                    <p className="text-4xl sm:text-5xl font-bold tracking-tight mt-2 text-[#17344D]">{formatCurrencyBRL(property.price)}{property.purpose === "locacao" && <span className="text-base font-normal"> / mês</span>}</p>
                   </div>
                   <PropertyShare title={property.title} />
                 </div>
@@ -197,13 +196,13 @@ export default async function PropertyDetailPage({
                   {property.condo_fee != null && <span>Condomínio: {formatCurrencyBRL(property.condo_fee)}</span>}
                   {property.iptu != null && <span>IPTU: {formatCurrencyBRL(property.iptu)}</span>}
                 </div>
-                <h1 className="text-xl sm:text-2xl font-semibold leading-snug">{property.title}</h1>
+                <h1 className="text-2xl sm:text-3xl font-semibold leading-tight tracking-tight">{property.title}</h1>
                 <div className="flex flex-wrap items-center gap-3 text-sm">
                   <MapPin className="w-5 h-5 text-[#536579]" />
                   <span>{property.neighborhood}, {property.city} – {property.state}</span>
                   <a href="#localizacao" className="underline font-medium">Ver localização</a>
                 </div>
-                <div className="flex flex-wrap gap-2.5 pt-2">
+                <div className="eh-detail-specs">
                   {[
                     { icon: BedDouble, label: `${property.bedrooms} quartos${property.suites ? ` (${property.suites} suíte(s))` : ""}`, show: property.bedrooms != null },
                     { icon: Bath, label: `${property.bathrooms} banheiro(s)`, show: property.bathrooms != null },
@@ -213,27 +212,27 @@ export default async function PropertyDetailPage({
                     { icon: Sofa, label: `${property.living_rooms} sala(s)`, show: Boolean(property.living_rooms) },
                     { icon: Tag, label: `${formatCurrencyBRL(Number(property.price) / Number(property.total_area))}/m² total`, show: property.purpose === "venda" && Number(property.total_area) > 0 && Number(property.price) > 0 },
                   ].filter(spec => spec.show).map(({icon: Icon, label}) => (
-                    <span key={label} className="inline-flex items-center gap-2 rounded-lg bg-[#DCE3EA] px-3 py-2.5 text-sm font-medium"><Icon className="w-4 h-4 shrink-0" />{label}</span>
+                    <span key={label} className="eh-detail-spec"><Icon className="w-5 h-5 shrink-0 text-[#98713B]" />{label}</span>
                   ))}
                 </div>
               </section>
-              {allFeatures.length > 0 && <section className="border-t border-[#CCD5DF] pt-6 space-y-4">
+              {allFeatures.length > 0 && <section className="eh-detail-panel space-y-4">
                 <h2 className="text-lg font-bold">Características e comodidades</h2>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
-                  {Array.from(new Set(allFeatures)).map(feat => <div key={feat} className="flex items-center gap-2"><Check className="w-4 h-4 text-[#536579] shrink-0" />{feat}</div>)}
+                <div className="grid grid-cols-2 gap-3 text-sm">
+                  {Array.from(new Set(allFeatures)).map(feat => <div key={feat} className="flex items-center gap-2 rounded-xl bg-[#F7F5F1] p-3"><Check className="w-4 h-4 text-[#98713B] shrink-0" />{feat}</div>)}
                 </div>
               </section>}
-              {property.description && <section className="border-t border-[#CCD5DF] pt-6 space-y-3">
+              {property.description && <section className="eh-detail-panel space-y-3">
                 <h2 className="text-xl font-bold">Descrição</h2>
                 <p className="whitespace-pre-line text-[15px] leading-relaxed text-[#34475B]">{property.description}</p>
               </section>}
-              <section id="localizacao" className="scroll-mt-28 border-t border-[#CCD5DF] pt-6 space-y-4">
+              <section id="localizacao" className="scroll-mt-28 eh-detail-panel space-y-4">
                 <h2 className="text-xl font-bold">Localização</h2>
                 <PropertyMapWrapper latitude={property.public_latitude} longitude={property.public_longitude} precision={property.location_precision} neighborhood={property.neighborhood} city={property.city} title={property.title} />
               </section>
             </div>
             <aside className="lg:col-span-4 lg:sticky lg:top-28 min-w-0">
-              <div className="bg-[#F3F5F7] border border-[#CCD5DF] rounded-2xl overflow-hidden shadow-sm">
+              <div className="bg-white border border-[#E4DED4] rounded-3xl overflow-hidden shadow-sm">
                 <div className="bg-[#102238] text-white p-5 flex items-center gap-3">
                   <div className="rounded-xl border border-[#B89B6A] text-[#D6BB89] w-12 h-12 flex items-center justify-center font-semibold shrink-0">EH</div>
                   <div><p className="font-semibold">{BRAND.brokerName}</p><p className="text-xs text-white/80">{BRAND.creci} · Atendimento direto</p></div>
@@ -271,7 +270,10 @@ export default async function PropertyDetailPage({
       </main>
 
       <SiteFooter />
-      <FloatingWhatsAppButton property={whatsappPayload} />
+      <div className="eh-detail-dock lg:hidden">
+        <div className="min-w-0"><p className="text-xs text-white/70">{property.purpose === "locacao" ? "Valor mensal" : "Valor do imóvel"}</p><p className="font-bold text-lg tracking-tight">{formatCurrencyBRL(property.price)}</p></div>
+        <WhatsAppActionLink href={whatsappHref} location="property_detail_mobile" propertyCode={property.code} className="eh-detail-visit"><MessageCircle className="w-5 h-5 shrink-0" /> Agendar visita</WhatsAppActionLink>
+      </div>
       <ConsentAndTracking />
     </div>
   );
