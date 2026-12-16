@@ -1,440 +1,279 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import {
-  ArrowRight,
-  Award,
-  Building2,
+  ArrowLeft,
+  Bath,
+  BedDouble,
+  Car,
   Check,
-  Compass,
-  FileCheck2,
-  Home,
-  Instagram,
-  KeyRound,
-  Landmark,
   MapPin,
+  Maximize2,
   MessageCircle,
-  Search,
-  ShieldCheck,
-  Sparkles,
-  Trees,
+  Sofa,
+  Tag,
 } from "lucide-react";
 import { ConsentAndTracking } from "@/components/public/ConsentAndTracking";
-import { FloatingWhatsAppButton } from "@/components/public/FloatingWhatsAppButton";
-import { HeroSearchBar } from "@/components/public/HeroSearchBar";
 import { LeadContactForm } from "@/components/public/LeadContactForm";
 import { PropertyCard } from "@/components/public/PropertyCard";
-import { Reveal } from "@/components/public/Reveal";
+import { PropertyGallery } from "@/components/public/PropertyGallery";
+import { PropertyMapWrapper } from "@/components/public/PropertyMapWrapper";
+import { PropertyViewTracker } from "@/components/public/PropertyViewTracker";
+import { PropertyShare } from "@/components/public/PropertyShare";
 import { SiteFooter } from "@/components/public/SiteFooter";
 import { SiteHeader } from "@/components/public/SiteHeader";
 import { WhatsAppActionLink } from "@/components/public/WhatsAppActionLink";
-import { BRAND, CATEGORIES_LIST } from "@/lib/constants";
 import {
-  getFeaturedPublicProperties, getPublicNeighborhoods,
+  BRAND,
+  PROPERTY_TYPE_LABELS,
+  PURPOSE_NOUN_LABELS,
+} from "@/lib/constants";
+import { formatAreaSqm, formatCurrencyBRL } from "@/lib/format";
+import {
+  getPublicPropertyBySlug,
+  getSimilarPublicProperties,
 } from "@/lib/properties-service";
-import { buildGeneralWhatsAppUrl } from "@/lib/whatsapp";
+import { buildPropertyWhatsAppUrl } from "@/lib/whatsapp";
 
 export const revalidate = 60;
 
-const CATEGORY_ICONS = {
-  casa: Home,
-  apartamento: Building2,
-  condominio_fechado: ShieldCheck,
-  terreno: Trees,
-  comercial: Landmark,
-  luxo: Sparkles,
-};
+interface PropertyDetailPageProps {
+  params: Promise<{ slug: string }>;
+}
 
-export default async function HomePage() {
-  const [featuredProperties, neighborhoods] = await Promise.all([getFeaturedPublicProperties(8), getPublicNeighborhoods()]);
+export async function generateMetadata({
+  params,
+}: PropertyDetailPageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const property = await getPublicPropertyBySlug(slug);
 
-  const generalWaUrl = buildGeneralWhatsAppUrl();
+  if (!property) {
+    return {
+      title: "Imóvel não encontrado",
+      robots: { index: false, follow: false },
+    };
+  }
+
+  const cover =
+    property.images.find((i) => i.is_primary)?.url || property.images[0]?.url;
+
+  const title =
+    property.seo_title?.trim() ||
+    `${property.title} — ${property.neighborhood}, ${property.city}`;
+
+  const description =
+    property.seo_description?.trim() ||
+    `${PROPERTY_TYPE_LABELS[property.property_type]} para ${PURPOSE_NOUN_LABELS[
+      property.purpose
+    ].toLowerCase()} em ${property.neighborhood}, ${property.city}. ${formatCurrencyBRL(
+      property.price
+    )}. Código ${property.code}.`;
+
+  return {
+    title,
+    description,
+    alternates: {
+      canonical: `/imovel/${property.slug}`,
+    },
+    openGraph: {
+      type: "article",
+      title,
+      description,
+      url: `/imovel/${property.slug}`,
+      images: cover ? [{ url: cover, alt: property.title }] : undefined,
+    },
+  };
+}
+
+export default async function PropertyDetailPage({
+  params,
+}: PropertyDetailPageProps) {
+  const { slug } = await params;
+  const property = await getPublicPropertyBySlug(slug);
+
+  if (!property) {
+    notFound();
+  }
+
+  const similarProperties = await getSimilarPublicProperties(property, 3);
+  const siteUrl =
+    process.env.NEXT_PUBLIC_SITE_URL?.trim() || "http://localhost:3000";
+  const pageUrl = `${siteUrl.replace(/\/$/, "")}/imovel/${property.slug}`;
+
+  const whatsappPayload = {
+    title: property.title,
+    code: property.code,
+    price: property.price,
+    purpose: property.purpose,
+    pageUrl,
+  };
+
+  const whatsappHref = buildPropertyWhatsAppUrl(whatsappPayload);
+
+  const booleanDifferentials = [
+    property.has_pool ? "Piscina" : null,
+    property.has_barbecue ? "Churrasqueira" : null,
+    property.has_gourmet_balcony ? "Varanda gourmet" : null,
+    property.has_air_conditioning ? "Ar-condicionado" : null,
+    property.is_furnished ? "Mobiliado" : null,
+  ].filter((x): x is string => Boolean(x));
+
+  const allFeatures = [
+    ...booleanDifferentials,
+    ...(property.extra_features ?? []),
+  ];
 
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "RealEstateAgent",
-    name: BRAND.name,
-    url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
-    telephone: `+${BRAND.whatsappNumber}`,
-    areaServed: {
-      "@type": "City",
-      name: "Presidente Prudente",
-      addressRegion: "SP",
+    "@type": "RealEstateListing",
+    name: property.title,
+    description: property.description || property.title,
+    url: pageUrl,
+    image: property.images.map((img) => img.url).filter(Boolean),
+    offers: {
+      "@type": "Offer",
+      price: property.price,
+      priceCurrency: "BRL",
+      availability: "https://schema.org/InStock",
+    },
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: property.city,
+      addressRegion: property.state,
       addressCountry: "BR",
     },
-    sameAs: [BRAND.instagramUrl],
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F4F5F7]">
+    <div className="eh-detail min-h-screen flex flex-col bg-[#F7F5F1]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <SiteHeader transparentOverHero />
+      <PropertyViewTracker
+        slug={property.slug}
+        code={property.code}
+        title={property.title}
+        price={property.price}
+      />
 
-      <main className="flex-1">
-        <section className="eh-hero">
-          <div className="eh-hero-inner">
-            <div className="eh-hero-copy">
-              <p className="eh-eyebrow">Presidente Prudente e região</p>
-              <h1>Encontre o imóvel ideal para a sua <span>próxima conquista.</span></h1>
-              <p className="eh-intro">Casas, apartamentos e imóveis de alto padrão com atendimento personalizado e segurança do início ao fim.</p>
-              <div className="eh-hero-actions">
-                <Link href="#destaques" className="eh-gold"><Search size={19}/> Buscar imóveis</Link>
-                <WhatsAppActionLink href={generalWaUrl} location="hero" className="eh-outline"><MessageCircle size={19}/> Agendar uma visita</WhatsAppActionLink>
-              </div>
-            </div>
-            <HeroSearchBar neighborhoods={neighborhoods}/>
+      <SiteHeader />
+
+      <main className="flex-1 pt-24 sm:pt-28 pb-28 lg:pb-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-7">
+          {/* Breadcrumb */}
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <Link
+              href="/imoveis"
+              className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-[#4A6B8A] hover:text-[#17344D]"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              <span>Voltar ao catálogo</span>
+            </Link>
+            <span className="text-xs font-mono uppercase tracking-wider text-[#64635E]">
+              Código {property.code}
+            </span>
           </div>
-        </section>
-        <section id="destaques" className="eh-listings">
-          <div className="eh-section-head">
-            <div><p className="eh-kicker">Imóveis em destaque</p><h2>Oportunidades selecionadas<br className="hidden sm:block"/> para você</h2></div>
-            <Link href="/imoveis" className="eh-all">Ver todos os imóveis <ArrowRight size={20}/></Link>
-          </div>
-          {featuredProperties.length ? <div className="eh-property-grid">{featuredProperties.map(property => <PropertyCard key={property.id} property={property}/>)}</div> : <div className="py-8 text-slate-600">Novos imóveis em breve. <Link href="/imoveis" className="underline">Consultar catálogo</Link></div>}
-        </section>
-        {/* 2. FAIXA DE DIFERENCIAIS */}
-        <section className="bg-[#102238] border-b border-[#B89B6A]/30">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-              {[
-                {
-                  icon: Compass,
-                  title: "Imóveis para seu perfil",
-                  text: "Ajudo você a encontrar opções que façam sentido para sua rotina e seu orçamento.",
-                },
-                {
-                  icon: ShieldCheck,
-                  title: "Fale direto comigo",
-                  text: "Você conversa com o corretor responsável, sem intermediários.",
-                },
-                {
-                  icon: MapPin,
-                  title: "Conheça a região",
-                  text: "Conheça bairros e condomínios de Presidente Prudente e região.",
-                },
-                {
-                  icon: FileCheck2,
-                  title: "Apoio na negociação",
-                  text: "Acompanho você da primeira visita à conferência dos documentos.",
-                },
-              ].map((item, idx) => {
-                const Icon = item.icon;
-                return (
-                  <Reveal key={item.title} delay={idx * 0.08}>
-                    <div className="flex items-start gap-4">
-                      <div className="w-11 h-11 rounded-2xl border border-[#B89B6A]/40 bg-white/5 flex items-center justify-center shrink-0 text-[#D5C3A1]">
-                        <Icon className="w-5 h-5 stroke-[1.5]" />
-                      </div>
-                      <div>
-                        <h2 className="font-serif text-lg text-white">
-                          {item.title}
-                        </h2>
-                        <p className="text-sm text-white/80 mt-1 leading-relaxed">
-                          {item.text}
-                        </p>
-                      </div>
-                    </div>
-                  </Reveal>
-                );
-              })}
-            </div>
-          </div>
-        </section>
 
-        {/* 3. SEÇÃO EDITORIAL (2 COLUNAS) */}
-        <section className="py-12 sm:py-28 bg-[#F4F5F7]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-12 lg:gap-16 items-center">
-              <Reveal className="lg:col-span-5 space-y-6">
-                <p className="text-sm text-[#4A6B8A] font-semibold">
-                  Como posso ajudar
-                </p>
-                <h2 className="font-serif text-3xl sm:text-5xl text-[#17344D] leading-[1.12]">
-                  Comprar um imóvel pode ser mais simples.
-                </h2>
-                <p className="text-base text-[#64635E] leading-relaxed">
-                  Quero entender o que você procura, apresentar boas opções e ajudar você a tomar uma decisão com tranquilidade.
-                </p>
+          {/* Galeria de Fotografias */}
+          <PropertyGallery
+            images={property.images}
+            propertyTitle={property.title}
+          />
 
-                <ul className="space-y-3 pt-2">
-                  {[
-                    "Casas, apartamentos, condomínios e oportunidades de investimento",
-                    "Atendimento sob medida para compra, venda e intermediação",
-                    "Visitas e informações claras, no seu ritmo",
-                    "Respeito à privacidade de compradores e proprietários",
-                  ].map((point) => (
-                    <li
-                      key={point}
-                      className="flex items-start gap-3 text-sm text-[#23262B]"
-                    >
-                      <span className="w-5 h-5 rounded-full bg-[#17344D]/10 text-[#17344D] flex items-center justify-center shrink-0 mt-0.5">
-                        <Check className="w-3 h-3" />
-                      </span>
-                      <span>{point}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="pt-4">
-                  <Link
-                    href="/imoveis"
-                    className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-[#17344D] text-white text-xs uppercase tracking-[0.16em] font-medium hover:bg-[#102238] transition-colors"
-                  >
-                    <span>Explorar portfólio</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </Link>
-                </div>
-              </Reveal>
-
-              <Reveal delay={0.12} className="lg:col-span-7">
-                <div className="relative aspect-[16/10] rounded-2xl overflow-hidden border border-[#E2DBD0] shadow-[0_24px_60px_rgba(30,58,95,0.1)] bg-[#EAE3D5]">
-                  <img
-                    src="/images/editorial-living.jpg"
-                    alt="Ambiente residencial contemporâneo com iluminação natural e materiais nobres"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-              </Reveal>
-            </div>
-          </div>
-        </section>
-
-        {/* 5. CATEGORIAS */}
-        <section className="py-12 sm:py-24 bg-[#F4F5F7]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-            <Reveal className="max-w-2xl">
-              <p className="text-sm text-[#4A6B8A] font-semibold">
-                Segmentos
-              </p>
-              <h2 className="font-serif text-3xl sm:text-5xl text-[#17344D] mt-2">
-                Explore por categoria
-              </h2>
-            </Reveal>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {CATEGORIES_LIST.map((cat, idx) => {
-                const Icon = CATEGORY_ICONS[cat.type];
-                const href =
-                  cat.type === "luxo"
-                    ? "/imoveis?luxo=true"
-                    : `/imoveis?tipo=${cat.type}`;
-
-                return (
-                  <Reveal key={cat.type} delay={(idx % 3) * 0.07}>
-                    <Link
-                      href={href}
-                      className="group block h-full bg-white border border-[#E2DBD0] hover:border-[#B89B6A] rounded-2xl p-7 transition-all duration-300 hover:shadow-[0_14px_34px_rgba(30,58,95,0.06)]"
-                    >
-                      <div className="flex items-center justify-between mb-5">
-                        <div className="w-11 h-11 rounded-2xl bg-[#F4F5F7] border border-[#E2DBD0] flex items-center justify-center text-[#17344D] group-hover:bg-[#17344D] group-hover:text-white transition-colors">
-                          <Icon className="w-5 h-5 stroke-[1.5]" />
-                        </div>
-                        <ArrowRight className="w-4 h-4 text-[#B89B6A] transition-transform duration-300 group-hover:translate-x-1" />
-                      </div>
-                      <h3 className="font-serif text-2xl text-[#17344D]">
-                        {cat.label}
-                      </h3>
-                      <p className="text-sm text-[#64635E] mt-2 leading-relaxed">
-                        {cat.subtitle}
-                      </p>
-                    </Link>
-                  </Reveal>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-
-        {/* 6. ETAPAS DE ATENDIMENTO */}
-        <section className="py-20 bg-white border-y border-[#E2DBD0]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-            <Reveal className="text-center max-w-2xl mx-auto space-y-3">
-              <p className="text-sm text-[#4A6B8A] font-semibold">
-                Como Trabalhamos
-              </p>
-              <h2 className="font-serif text-3xl sm:text-5xl text-[#17344D]">
-                Atendimento em três etapas claras
-              </h2>
-            </Reveal>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {[
-                {
-                  step: "01",
-                  icon: Search,
-                  title: "Me conte o que procura",
-                  desc: "Conversamos sobre localização, orçamento e o que é importante para você.",
-                },
-                {
-                  step: "02",
-                  icon: KeyRound,
-                  title: "Vamos conhecer os imóveis",
-                  desc: "Organizo visitas às opções que combinam com seu perfil.",
-                },
-                {
-                  step: "03",
-                  icon: Award,
-                  title: "Vamos fechar negócio",
-                  desc: "Ajudo na negociação e acompanho a documentação até a conclusão.",
-                },
-              ].map((item, idx) => {
-                const Icon = item.icon;
-                return (
-                  <Reveal key={item.step} delay={idx * 0.1}>
-                    <div className="bg-[#F4F5F7] border border-[#E2DBD0] rounded-2xl p-8 h-full space-y-4">
-                      <div className="flex items-center justify-between">
-                        <span className="font-serif text-3xl text-[#B89B6A]">
-                          {item.step}
-                        </span>
-                        <div className="w-10 h-10 rounded-full bg-[#17344D] text-white flex items-center justify-center">
-                          <Icon className="w-4 h-4" />
-                        </div>
-                      </div>
-                      <h3 className="font-serif text-2xl text-[#17344D]">
-                        {item.title}
-                      </h3>
-                      <p className="text-sm text-[#64635E] leading-relaxed">
-                        {item.desc}
-                      </p>
-                    </div>
-                  </Reveal>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-
-        {/* 7. SOBRE O CORRETOR */}
-        <section id="sobre" className="py-12 sm:py-28 bg-[#102238]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-12 items-center">
-              {/* Espaço reservado para fotografia profissional posteriormente */}
-              <Reveal className="lg:col-span-5">
-                <div className="aspect-[4/5] max-w-md mx-auto rounded-2xl border border-[#D5C3A1] bg-[#17344D] p-8 flex flex-col items-center justify-center text-center relative overflow-hidden">
-                  <div className="absolute inset-4 border border-[#D5C3A1]/50 pointer-events-none" />
-                  <div className="w-20 h-20 rounded-full border border-[#B89B6A] bg-[#17344D] text-[#D5C3A1] flex items-center justify-center font-serif text-3xl tracking-wider mb-6">
-                    EH
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start font-sans text-[#172B40]">
+            <div className="lg:col-span-8 space-y-7 min-w-0">
+              <section className="eh-detail-panel space-y-4">
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[#536579]">{PURPOSE_NOUN_LABELS[property.purpose]} · {PROPERTY_TYPE_LABELS[property.property_type]}</p>
+                    <p className="text-4xl sm:text-5xl font-bold tracking-tight mt-2 text-[#17344D]">{formatCurrencyBRL(property.price)}{property.purpose === "locacao" && <span className="text-base font-normal"> / mês</span>}</p>
                   </div>
-                  <p className="font-serif text-2xl text-white">
-                    {BRAND.brokerName}
-                  </p>
-                  <p className="text-xs uppercase tracking-[0.2em] text-[#D5C3A1] mt-1">
-                    {BRAND.creci}
-                  </p>
-                  <p className="text-xs text-white/75 mt-6 max-w-xs leading-relaxed">
-                    Atendimento imobiliário personalizado em Presidente Prudente.
-                  </p>
+                  <PropertyShare title={property.title} />
                 </div>
-              </Reveal>
-
-              <Reveal delay={0.12} className="lg:col-span-7 space-y-6">
-                <p className="text-sm text-white/80 font-semibold">
-                  Conheça seu corretor
-                </p>
-                <h2 className="font-serif text-3xl sm:text-5xl text-white leading-tight">
-                  {BRAND.brokerName}
-                </h2>
-                <p className="text-sm uppercase tracking-[0.18em] text-[#D5C3A1] font-medium">
-                  Corretor de Imóveis · {BRAND.creci} · {BRAND.city}
-                </p>
-
-                <div className="space-y-4 text-base text-white/90 leading-relaxed">
-                  <p>
-                    À frente da <strong>{BRAND.name}</strong>, atuo de forma
-                    independente na compra, venda e intermediação de imóveis de
-                    médio e alto padrão em {BRAND.region}, incluindo propriedades
-                    acima de R$ 1 milhão.
-                  </p>
-                  <p className="text-white/75">
-                    Meu compromisso é oferecer um atendimento verdadeiramente
-                    personalizado, pautado pela discrição, pelo conhecimento
-                    profundo dos bairros e condomínios locais e pelo
-                    acompanhamento próximo em cada etapa da negociação.
-                  </p>
+                <div className="flex flex-wrap gap-x-5 gap-y-1 text-sm text-[#536579]">
+                  {property.condo_fee != null && <span>Condomínio: {formatCurrencyBRL(property.condo_fee)}</span>}
+                  {property.iptu != null && <span>IPTU: {formatCurrencyBRL(property.iptu)}</span>}
                 </div>
-
-                <div className="pt-2 flex flex-wrap items-center gap-4">
-                  <WhatsAppActionLink
-                    href={generalWaUrl}
-                    location="about_section"
-                    className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-[#17344D] text-white text-xs uppercase tracking-[0.16em] font-medium hover:bg-[#102238] transition-colors"
-                  >
-                    <MessageCircle className="w-4 h-4" />
-                    <span>Falar diretamente com Erick</span>
-                  </WhatsAppActionLink>
-
-                  <a
-                    href={BRAND.instagramUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-3.5 rounded-2xl border border-[#E2DBD0] bg-white text-[#102238] text-xs uppercase tracking-[0.16em] font-medium hover:border-[#17344D] transition-colors"
-                  >
-                    <Instagram className="w-4 h-4" />
-                    <span>{BRAND.instagramHandle}</span>
-                  </a>
+                <h1 className="text-2xl sm:text-3xl font-semibold leading-tight tracking-tight">{property.title}</h1>
+                <div className="flex flex-wrap items-center gap-3 text-sm">
+                  <MapPin className="w-5 h-5 text-[#536579]" />
+                  <span>{property.neighborhood}, {property.city} – {property.state}</span>
+                  <a href="#localizacao" className="underline font-medium">Ver localização</a>
                 </div>
-              </Reveal>
+                <div className="eh-detail-specs">
+                  {[
+                    { icon: BedDouble, label: `${property.bedrooms} quartos${property.suites ? ` (${property.suites} suíte(s))` : ""}`, show: property.bedrooms != null },
+                    { icon: Bath, label: `${property.bathrooms} banheiro(s)`, show: property.bathrooms != null },
+                    { icon: Car, label: `${property.parking_spaces} vaga(s)`, show: property.parking_spaces != null },
+                    { icon: Maximize2, label: `${formatAreaSqm(property.total_area)} total`, show: Boolean(property.total_area) },
+                    { icon: Maximize2, label: `${formatAreaSqm(property.built_area)} construída`, show: Boolean(property.built_area) },
+                    { icon: Sofa, label: `${property.living_rooms} sala(s)`, show: Boolean(property.living_rooms) },
+                    { icon: Tag, label: `${formatCurrencyBRL(Number(property.price) / Number(property.total_area))}/m² total`, show: property.purpose === "venda" && Number(property.total_area) > 0 && Number(property.price) > 0 },
+                  ].filter(spec => spec.show).map(({icon: Icon, label}) => (
+                    <span key={label} className="eh-detail-spec"><Icon className="w-5 h-5 shrink-0 text-[#98713B]" />{label}</span>
+                  ))}
+                </div>
+              </section>
+              {allFeatures.length > 0 && <section className="eh-detail-panel space-y-4">
+                <h2 className="text-lg font-bold">Características e comodidades</h2>
+                <div className="grid grid-cols-2 gap-3 text-sm">
+                  {Array.from(new Set(allFeatures)).map(feat => <div key={feat} className="flex items-center gap-2 rounded-xl bg-[#F7F5F1] p-3"><Check className="w-4 h-4 text-[#98713B] shrink-0" />{feat}</div>)}
+                </div>
+              </section>}
+              {property.description && <section className="eh-detail-panel space-y-3">
+                <h2 className="text-xl font-bold">Descrição</h2>
+                <p className="whitespace-pre-line text-[15px] leading-relaxed text-[#34475B]">{property.description}</p>
+              </section>}
+              <section id="localizacao" className="scroll-mt-28 eh-detail-panel space-y-4">
+                <h2 className="text-xl font-bold">Localização</h2>
+                <PropertyMapWrapper latitude={property.public_latitude} longitude={property.public_longitude} precision={property.location_precision} neighborhood={property.neighborhood} city={property.city} title={property.title} />
+              </section>
             </div>
+            <aside className="lg:col-span-4 lg:sticky lg:top-28 min-w-0">
+              <div className="bg-white border border-[#E4DED4] rounded-3xl overflow-hidden shadow-sm">
+                <div className="bg-[#102238] text-white p-5 flex items-center gap-3">
+                  <div className="rounded-xl border border-[#B89B6A] text-[#D6BB89] w-12 h-12 flex items-center justify-center font-semibold shrink-0">EH</div>
+                  <div><p className="font-semibold">{BRAND.brokerName}</p><p className="text-xs text-white/80">{BRAND.creci} · Atendimento direto</p></div>
+                </div>
+                <div className="p-5 space-y-4">
+                  <h2 className="text-lg font-bold">Fale com o corretor</h2>
+                  <LeadContactForm propertyId={property.id} propertyTitle={property.title} propertyCode={property.code} defaultMessage="Olá, gostaria de mais informações sobre este imóvel." />
+                  <div className="flex items-center gap-3 text-xs text-[#536579]"><span className="h-px bg-[#CCD5DF] flex-1" />ou<span className="h-px bg-[#CCD5DF] flex-1" /></div>
+                  <WhatsAppActionLink href={whatsappHref} location="property_detail_primary" propertyCode={property.code} className="w-full flex items-center justify-center gap-2 rounded-full bg-[#16834B] hover:bg-[#12683D] text-white font-semibold py-3"><MessageCircle className="w-5 h-5" /> WhatsApp</WhatsAppActionLink>
+                </div>
+              </div>
+            </aside>
           </div>
-        </section>
 
-        {/* 8. CTA FINAL + CONTATO */}
-        <section
-          id="contato"
-          className="py-12 sm:py-24 bg-[#17344D] text-white relative overflow-hidden"
-        >
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-12 items-start">
-              <Reveal className="lg:col-span-6 space-y-6">
-                <p className="text-xs uppercase tracking-[0.22em] text-[#D5C3A1] font-medium">
-                  Atendimento Exclusivo
+          {/* Imóveis Semelhantes */}
+          {similarProperties.length > 0 && (
+            <section className="pt-12 border-t border-[#E2DBD0] space-y-8">
+              <div>
+                <p className="text-xs uppercase tracking-[0.22em] text-[#B89B6A] font-medium">
+                  Curadoria Relacionada
                 </p>
-                <h2 className="font-serif text-4xl sm:text-5xl text-white leading-tight">
-                  Vamos encontrar o imóvel ideal para você?
+                <h2 className="font-serif text-3xl sm:text-4xl text-[#17344D] mt-1">
+                  Imóveis Semelhantes
                 </h2>
-                <p className="text-base text-white/80 leading-relaxed max-w-xl">
-                  Compartilhe o que procura ou tire dúvidas sobre venda,
-                  compra e avaliação em {BRAND.region}. Você pode iniciar uma
-                  conversa imediata pelo WhatsApp ou enviar uma mensagem pelo
-                  formulário.
-                </p>
+              </div>
 
-                <div className="pt-2 space-y-4">
-                  <WhatsAppActionLink
-                    href={generalWaUrl}
-                    location="final_cta"
-                    className="inline-flex items-center gap-3 px-7 py-4 rounded-2xl bg-[#F4F5F7] text-[#17344D] text-xs uppercase tracking-[0.16em] font-semibold hover:bg-[#EAE3D5] transition-colors"
-                  >
-                    <MessageCircle className="w-4 h-4 text-[#25D366]" />
-                    <span>Conversar pelo WhatsApp · {BRAND.whatsappDisplay}</span>
-                  </WhatsAppActionLink>
-
-                  <p className="text-xs text-white/65">
-                    {BRAND.name} · {BRAND.creci} · {BRAND.city}
-                  </p>
-                </div>
-              </Reveal>
-
-              <Reveal delay={0.1} className="lg:col-span-6">
-                <div className="bg-white text-[#23262B] rounded-2xl p-6 sm:p-8 border border-[#E2DBD0] shadow-2xl">
-                  <h3 className="font-serif text-2xl text-[#17344D] mb-1">
-                    Envie sua solicitação
-                  </h3>
-                  <p className="text-xs text-[#64635E] mb-6">
-                    Retorno reservado diretamente com {BRAND.brokerName}.
-                  </p>
-                  <LeadContactForm />
-                </div>
-              </Reveal>
-            </div>
-          </div>
-        </section>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                {similarProperties.map((item) => (
+                  <PropertyCard key={item.id} property={item} />
+                ))}
+              </div>
+            </section>
+          )}
+        </div>
       </main>
 
       <SiteFooter />
-      <FloatingWhatsAppButton />
+      <div className="eh-detail-dock lg:hidden">
+        <div className="min-w-0"><p className="text-xs text-white/70">{property.purpose === "locacao" ? "Valor mensal" : "Valor do imóvel"}</p><p className="font-bold text-lg tracking-tight">{formatCurrencyBRL(property.price)}</p></div>
+        <WhatsAppActionLink href={whatsappHref} location="property_detail_mobile" propertyCode={property.code} className="eh-detail-visit"><MessageCircle className="w-5 h-5 shrink-0" /> Agendar visita</WhatsAppActionLink>
+      </div>
       <ConsentAndTracking />
     </div>
   );
