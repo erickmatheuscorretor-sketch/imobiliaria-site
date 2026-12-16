@@ -111,7 +111,7 @@ main .property-card:hover { box-shadow: 0 10px 28px rgba(20,40,61,.12); }
 .eh-tabs {display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px;}
 .eh-tabs button {display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;border-radius:8px;background:#ffffff0c;font-weight:650;font-size:14px;}
 .eh-tabs button[aria-pressed=true] {background:#d9b777;color:#101e30;}
-.eh-search-fields {display:none;gap:8px;margin-bottom:8px;}
+.eh-search-fields {display:grid;gap:8px;margin-bottom:8px;}
 .eh-search-fields[data-expanded=true] {display:grid;}
 .eh-search-fields select {width:100%;min-height:44px;border:1px solid #ffffff50;border-radius:9px;background:#1c2938;color:white;padding:8px 12px;font-size:16px;}
 .eh-search-actions {display:flex;gap:8px;}.eh-search-actions .eh-gold {flex:1;}
@@ -128,3 +128,19 @@ main .property-card:hover { box-shadow: 0 10px 28px rgba(20,40,61,.12); }
 @media(min-width:640px){.eh-property-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.eh-hero{padding:100px 32px 36px;}.eh-listings{padding:32px;}}
 @media(min-width:1024px){.eh-hero{padding:112px 5% 38px;background-image:linear-gradient(90deg,rgba(8,24,41,.92),rgba(8,24,41,.15)),url('/images/hero-villa.jpg');}.eh-hero-inner{grid-template-columns:1.45fr 1fr;align-items:center;gap:48px;}.eh-hero-actions{display:flex;}.eh-search{padding:18px;}.eh-search-fields{display:grid;}.eh-more{display:none;}.eh-intro{font-size:17px;}.eh-listings{padding:32px 5% 48px;}.eh-property-grid{grid-template-columns:repeat(3,minmax(0,1fr));}.eh-all{font-size:16px;}}
 @media(min-width:1280px){.eh-property-grid{grid-template-columns:repeat(4,minmax(0,1fr));}}
+
+/* Boutique redesign: visible search and property detail */
+.eh-search {border-radius:22px;padding:14px;box-shadow:0 16px 40px #0003;}
+.eh-tabs {gap:8px;margin-bottom:12px;}
+.eh-tabs button {border-radius:12px;min-height:48px;}
+.eh-search-fields {grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:12px;}
+.eh-search-fields select {min-width:0;border-radius:12px;min-height:48px;font-size:16px;padding:8px;}
+.eh-search-fields select:last-child {grid-column:1/-1;}
+.eh-search-actions .eh-gold {min-height:48px;border-radius:12px;}
+.eh-detail-panel {background:#fff;border:1px solid #e4ded4;border-radius:22px;padding:clamp(16px,4vw,30px);box-shadow:0 8px 28px #172b4008;}
+.eh-detail-specs {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding-top:12px;}
+.eh-detail-spec {display:flex;align-items:center;gap:10px;min-width:0;padding:13px 10px;border:1px solid #e4ded4;border-radius:14px;font-size:13px;font-weight:500;overflow-wrap:anywhere;}
+.eh-detail-dock {position:fixed;bottom:0;left:0;right:0;z-index:35;background:#102238;color:white;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px));box-shadow:0 -8px 30px #10223825;}
+.eh-detail-visit {display:flex;align-items:center;justify-content:center;gap:7px;background:#d9b777;color:#102238;border-radius:14px;padding:12px;font-size:13px;font-weight:700;min-height:48px;flex-shrink:0;}
+@media(min-width:640px){.eh-detail-specs{grid-template-columns:repeat(3,minmax(0,1fr));}.eh-detail-spec{font-size:14px;}}
+@media(min-width:1024px){.eh-detail-dock{display:none;}.eh-search{padding:20px;}.eh-search-fields{grid-template-columns:1fr;}.eh-detail-specs{grid-template-columns:repeat(3,minmax(0,1fr));}}
