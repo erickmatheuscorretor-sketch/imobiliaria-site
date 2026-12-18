@@ -18,11 +18,23 @@ import type { PropertyPurpose, PropertyType } from "@/types/database";
 
 export const dynamic = "force-dynamic";
 
+
 export const metadata: Metadata = {
-  title: "Catálogo de Imóveis em Presidente Prudente",
+  title: "Imóveis à Venda em Presidente Prudente | Erick Hossotani",
   description:
-    "Pesquise casas, apartamentos, condomínios fechados, terrenos e imóveis comerciais em Presidente Prudente – SP com atendimento personalizado.",
+    "Encontre casas, apartamentos, terrenos e imóveis de alto padrão à venda ou para alugar em Presidente Prudente - SP. Confira oportunidades e fale com Erick Hossotani, corretor CRECI 329556-F.",
+  alternates: {
+    canonical: "https://www.hossotaniimoveis.com.br/imoveis",
+  },
+  openGraph: {
+    title: "Imóveis à Venda em Presidente Prudente | Erick Hossotani",
+    description:
+      "Casas, apartamentos, terrenos e imóveis de alto padrão em Presidente Prudente. Encontre seu próximo imóvel.",
+    url: "https://www.hossotaniimoveis.com.br/imoveis",
+    type: "website",
+  },
 };
+
 
 interface CatalogPageProps {
   searchParams: Promise<{
