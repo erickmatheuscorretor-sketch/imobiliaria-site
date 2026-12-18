@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -34,6 +35,25 @@ import { buildGeneralWhatsAppUrl } from "@/lib/whatsapp";
 
 export const revalidate = 60;
 
+export const metadata: Metadata = {
+  title: "Imóveis em Presidente Prudente | Hossotani Imóveis",
+  description:
+    "Encontre casas, apartamentos, terrenos e imóveis de médio e alto padrão em Presidente Prudente - SP. Atendimento personalizado com Erick Hossotani, corretor CRECI 329556-F.",
+  alternates: {
+    canonical: "https://www.hossotaniimoveis.com.br",
+  },
+  openGraph: {
+    title: "Hossotani Imóveis | Imóveis em Presidente Prudente",
+    description:
+      "Casas, apartamentos, terrenos e imóveis de alto padrão em Presidente Prudente. Conheça as oportunidades e fale com nosso corretor.",
+    url: "https://www.hossotaniimoveis.com.br",
+    siteName: "Hossotani Imóveis",
+    locale: "pt_BR",
+    type: "website",
+  },
+};
+
+
 const CATEGORY_ICONS = {
   casa: Home,
   apartamento: Building2,
@@ -52,7 +72,7 @@ export default async function HomePage() {
     "@context": "https://schema.org",
     "@type": "RealEstateAgent",
     name: BRAND.name,
-    url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
+    url: process.env.NEXT_PUBLIC_SITE_URL || "https://www.hossotaniimoveis.com.br",
     telephone: `+${BRAND.whatsappNumber}`,
     areaServed: {
       "@type": "City",
